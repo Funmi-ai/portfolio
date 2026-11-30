@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fattima Goffe Portfolio</title>
+<meta name="description" content="Fattima Goffe: AI coach and trainer, applied AI and automation. I build AI systems and help people make sense of them.">
+<meta property="og:title" content="Fattima Goffe · AI coach and trainer">
+<meta property="og:description" content="I build AI systems and help people make sense of them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sticky header, a photo-led hero, one flagship project, a full-width teaching band, the Learning Lab, the skills map, credentials, contact. */
+:root{
+  --bg:#f6f3ee; --surface:#fffdf9; --band:#efe8dd; --line:#e2dacd; --ink:#211e1a; --muted:#5b544b; --faint:#72685c;
+  --accent:#a9551f; --on-accent:#fffdf9;
+  --build:#2f6497; --teach:#b0561d; --coach:#2b7653; --apply:#8b6a06;
+  --good:#2b7653; --warn:#8b6a06;
+  --mat1:#e0b13a; --mat2:#5d8fd8; --mat3:#74c27c; --mat4:#e5807f;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, Menlo, monospace;
+  --circle-fill:.12; --circle-on:.30;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16140f; --surface:#1f1c17; --band:#1b1813; --line:#3a342b; --ink:#f1ece4; --muted:#bdb3a5; --faint:#9a9083;
+    --accent:#e39361; --on-accent:#16140f;
+    --build:#8fb3de; --teach:#e39361; --coach:#73cb9c; --apply:#e6c46b; --good:#73cb9c; --warn:#e6c46b;
+    --circle-fill:.15; --circle-on:.36; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16140f; --surface:#1f1c17; --band:#1b1813; --line:#3a342b; --ink:#f1ece4; --muted:#bdb3a5; --faint:#9a9083;
+  --accent:#e39361; --on-accent:#16140f;
+  --build:#8fb3de; --teach:#e39361; --coach:#73cb9c; --apply:#e6c46b; --good:#73cb9c; --warn:#e6c46b;
+  --circle-fill:.15; --circle-on:.36; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+body{background:var(--bg); color:var(--ink); font:17px/1.6 var(--body); -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:30; background:var(--bg)}
+.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display); font-weight:600; line-height:1.15; margin:0; text-wrap:balance}
+p{margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+section{scroll-margin-top:72px}
+.kicker{font-size:15px; font-weight:600; color:var(--accent); margin-bottom:6px}
+.lede{color:var(--muted); max-width:62ch}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:12px; font:600 16px var(--body); text-decoration:none; border:1.5px solid var(--line); color:var(--ink); background:var(--surface); cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.btn.small{min-height:44px; padding:0 14px; font-size:15px}
+
+/* ---------- header ---------- */
+.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; gap:16px; min-height:60px}
+.top .name{font:600 18px var(--body); color:var(--ink); text-decoration:none; white-space:nowrap}
+.top nav{display:flex; gap:2px; margin-left:auto}
+.top nav a{font-size:15px; color:var(--muted); text-decoration:none; padding:10px 12px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center}
+.top #cvTop{margin-left:4px}
+.top nav a:hover{color:var(--ink); background:var(--band)}
+.top nav a[aria-current="true"]{color:var(--ink); box-shadow:inset 0 -2px 0 var(--accent); border-radius:0}
+.top .btn{min-height:44px; padding:0 16px; font-size:15px}
+@media (max-width:860px){ .top nav{display:none} .top .btn:first-of-type{margin-left:auto} }
+
+/* ---------- hero ---------- */
+.hero{padding-block:40px 56px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:48px; align-items:center}
+@media (max-width:820px){ .hero-grid{grid-template-columns:minmax(0,1fr); gap:20px} .hero .photo{order:-1} }
+.role{font-size:15px; font-weight:600; letter-spacing:.02em; color:var(--muted); margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.8vw,54px); max-width:16ch; margin-bottom:16px}
+.hero h1 .mark{background:linear-gradient(transparent 62%, color-mix(in srgb, var(--mat1) 45%, transparent) 62%); padding:0 .06em}
+.hero .sub{font-size:19px; color:var(--muted); max-width:52ch; margin-bottom:22px}
+.proofs{list-style:none; padding:0; margin:0 0 26px; display:grid; gap:10px}
+.proofs li{display:grid; grid-template-columns:14px minmax(0,1fr); gap:12px; align-items:baseline}
+.proofs li::before{content:""; width:12px; height:12px; border-radius:3px; background:var(--c); transform:translateY(1px)}
+.proofs li:nth-child(1){--c:var(--mat1)} .proofs li:nth-child(2){--c:var(--mat2)} .proofs li:nth-child(3){--c:var(--mat3)}
+.proofs a{color:var(--ink); text-decoration-color:var(--line)}
+.proofs a:hover{text-decoration-color:var(--accent)}
+.ctas{display:flex; flex-wrap:wrap; gap:10px}
+.photo{position:relative; margin:0}
+.photo img{width:100%; max-width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:30% 40%; border-radius:16px; display:block; border:1px solid var(--line)}
+@media (max-width:820px){ .photo img{aspect-ratio:16/10; object-position:30% 12%; border-radius:16px} }
+.photo figcaption{font-size:14px; color:var(--faint); margin-top:8px}
+
+/* ---------- work ---------- */
+.block{padding-block:64px; border-top:1px solid var(--line)}
+.head{display:grid; gap:6px; margin-bottom:28px; max-width:64ch}
+.head h2{font-size:clamp(28px,3.6vw,38px)}
+.flag{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+@media (max-width:860px){ .flag{grid-template-columns:1fr} }
+.flag .txt{padding:28px 30px; display:grid; gap:14px; align-content:start}
+@media (max-width:560px){ .flag .txt{padding:22px 20px} }
+.flag h3{font-size:clamp(24px,2.8vw,30px)}
+.flag .meta{font-size:15px; color:var(--faint)}
+.flag ul{margin:0; padding-left:20px; display:grid; gap:8px; color:var(--muted)}
+.flag ul b{color:var(--ink)}
+.flag .art{position:relative; min-height:280px; background:var(--band); display:grid; place-items:center; padding:24px}
+.matgrid{position:absolute; inset:0; display:grid; grid-template-columns:repeat(6,1fr); opacity:.22}
+.matgrid i:nth-child(4n+1){background:var(--mat1)} .matgrid i:nth-child(4n+2){background:var(--mat2)} .matgrid i:nth-child(4n+3){background:var(--mat3)} .matgrid i:nth-child(4n){background:var(--mat4)}
+.flag .art img{position:relative; width:min(240px,70%); height:auto; max-width:100%; border-radius:12px; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.flag .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
+.change{font-size:15px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px}
+.change b{color:var(--ink)}
+
+.duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px}
+@media (max-width:860px){ .duo{grid-template-columns:1fr} }
+.case{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; display:grid; gap:12px; align-content:start}
+.case h3{font-size:23px}
+.case dl{margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 14px; font-size:15px}
+.case dt{font-weight:600; color:var(--ink)}
+.case dd{margin:0; color:var(--muted)}
+details.peek{font-size:15px; color:var(--muted)}
+details.peek summary{cursor:pointer; color:var(--accent); font-weight:600; min-height:44px; display:flex; align-items:center}
+details.peek .in{padding:12px 14px; border-radius:12px; background:var(--band); display:grid; gap:6px}
+details.peek b{color:var(--ink)}
+.also{margin-top:28px; display:grid; gap:0; border-top:1px solid var(--line)}
+.also h3{font-size:20px; padding:18px 0 4px}
+.row{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:6px 24px; padding:14px 0; border-bottom:1px solid var(--line)}
+@media (max-width:700px){ .row{grid-template-columns:1fr} }
+.row b{font-weight:600}
+.row .what{color:var(--muted); font-size:15px}
+.row .real{font-size:15px; color:var(--ink)}
+.row .real span{display:inline-block; font-weight:600; margin-right:6px}
+.row .real span.live{color:var(--good)} .row .real span.tested{color:var(--build)} .row .real span.proposed{color:var(--warn)}
+
+/* ---------- teaching band ---------- */
+.band{background:var(--band); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding-block:64px; position:relative}
+.band::before{content:""; position:absolute; left:0; right:0; top:0; height:6px; background:linear-gradient(90deg, var(--mat1) 0 25%, var(--mat2) 25% 50%, var(--mat3) 50% 75%, var(--mat4) 75%)}
+.quote{font:italic 400 clamp(20px,2.4vw,24px)/1.5 var(--display); max-width:44ch; margin:0 0 32px}
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+@media (max-width:860px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .steps{grid-template-columns:1fr} }
+.step{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:6px; align-content:start}
+.step .n{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font:600 16px var(--body); color:#211e1a; background:var(--c)}
+.step:nth-child(1){--c:var(--mat1)} .step:nth-child(2){--c:var(--mat2)} .step:nth-child(3){--c:var(--mat3)} .step:nth-child(4){--c:var(--mat4)}
+.step h3{font-size:22px; margin-top:4px}
+.step .rule{font-weight:600; font-size:16px}
+.step .eg{font-size:15px; color:var(--muted)}
+.flow{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; font-size:clamp(32px,5vw,52px)!important; line-height:1.1}
+.flow i{font-style:normal; color:var(--accent); font-size:.7em}
+.step{position:relative}
+@media (min-width:861px){ .step:not(:last-child)::after{content:"→"; position:absolute; right:-14px; top:22px; color:var(--accent); font:600 20px var(--body)} }
+.step h3{font-size:clamp(26px,2.6vw,32px)}
+.step{padding:22px 20px}
+#teach .quote{margin:28px 0 0}
+#egToggle{margin-top:14px}
+
+/* ---------- learning lab ---------- */
+.featured{background:var(--surface); border:1.5px solid var(--accent); border-radius:16px; padding:24px 26px; margin-bottom:20px; min-width:0}
+@media (max-width:560px){ .featured{padding:20px 18px} }
+.fhead{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:baseline; margin-bottom:12px}
+.fhead h3{font-size:24px}
+.fhead .meta{font-size:15px; color:var(--faint)}
+.lab-invite{margin-top:24px; font-size:17px; color:var(--muted)}
+.tiles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+@media (max-width:1100px){ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:860px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .tiles{grid-template-columns:1fr} }
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; gap:8px; align-content:start}
+.tile.open{border-color:var(--accent)}
+.tile .t{display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+.tile h3{font-size:20px}
+.tile .min{font:500 13px var(--mono); color:var(--faint); white-space:nowrap}
+.tile .shows{font-size:15px; color:var(--muted)}
+.tile .acts{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:2px}
+.linkbtn{all:unset; cursor:pointer; color:var(--accent); font-weight:600; font-size:15px; min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px}
+.linkbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.stage{grid-column:1/-1; background:var(--surface); border:1.5px solid var(--accent); border-radius:16px; padding:22px 24px; min-width:0}
+@media (max-width:560px){ .stage{padding:18px 16px} }
+.stage .sbar{display:flex; justify-content:space-between; gap:12px; align-items:start; margin-bottom:12px}
+.stage .sbar h3{font-size:22px}
+.intro{color:var(--muted); max-width:66ch; margin-bottom:14px}
+.q{font-weight:600; margin-top:16px}
+.prog{font-size:14px; color:var(--faint); font-weight:500; display:block; margin-bottom:2px}
+.opts{display:grid; gap:8px; margin-top:10px}
+.b{font:500 16px var(--body); min-height:48px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; text-align:left}
+.b:hover:not(:disabled){border-color:var(--accent)}
+.b.pri{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600}
+.b[aria-pressed="true"]{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.b.right{border-color:var(--good); box-shadow:inset 0 0 0 1px var(--good)}
+.b.wrong{border-color:var(--teach); opacity:.7}
+.b:disabled{cursor:default}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.btnrow .b{width:auto}
+.fb{margin-top:10px; padding:12px 14px; border-radius:12px; background:var(--band); font-size:15px}
+.fb.good{background:color-mix(in srgb, var(--good) 15%, transparent)}
+.fb.try{background:color-mix(in srgb, var(--warn) 17%, transparent)}
+.named{margin-top:16px; padding:16px 18px; border-left:4px solid var(--accent); background:color-mix(in srgb, var(--accent) 9%, transparent); border-radius:0 12px 12px 0}
+.named h4{font:600 18px var(--body); margin:0 0 6px}
+.named p{font-size:16px}
+.named p + p{margin-top:8px; color:var(--muted); font-size:15px}
+.mono{font:14px/1.5 var(--mono); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; overflow-x:auto; white-space:pre; max-width:100%}
+.prompt{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:16px}
+.prompt small{display:block; font-size:13px; font-weight:600; color:var(--faint); margin-bottom:4px}
+.two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+@media (max-width:640px){ .two{grid-template-columns:1fr} }
+.status{font-size:15px; color:var(--muted)}
+.mazewrap{display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:start}
+@media (max-width:640px){ .mazewrap{grid-template-columns:1fr} }
+.grid5{display:grid; grid-template-columns:repeat(5,52px); gap:5px}
+@media (max-width:400px){ .grid5{grid-template-columns:repeat(5,48px)} }
+.mat{all:unset; box-sizing:border-box; width:100%; aspect-ratio:1; border-radius:8px; cursor:pointer; border:1px solid rgba(0,0,0,.18)}
+.mat:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.mat.c0{background:color-mix(in srgb, var(--mat1) 70%, var(--surface))} .mat.c1{background:color-mix(in srgb, var(--mat2) 62%, var(--surface))} .mat.c2{background:color-mix(in srgb, var(--mat3) 62%, var(--surface))} .mat.c3{background:color-mix(in srgb, var(--mat4) 62%, var(--surface))}
+.mat.ok{outline:3px solid var(--good); outline-offset:-3px}
+.mat.no{opacity:.3}
+.mat.here{box-shadow:0 0 0 3px var(--ink)}
+.flash{min-height:30px; font:600 19px var(--body)}
+.flash.good{color:var(--good)} .flash.bad{color:var(--teach)}
+.botimg{width:180px; max-width:100%; height:auto; border-radius:12px; border:1px solid var(--line); background:#fff; display:block}
+.timer{font:600 16px var(--mono); color:var(--accent)}
+.form{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+@media (max-width:760px){ .form{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.form label{display:grid; gap:4px; font-size:14px; color:var(--muted)}
+.form select{font:16px var(--body); min-height:44px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); width:100%; min-width:0}
+.pick{margin-top:16px; display:grid; gap:12px}
+.pick ol{margin:6px 0 0; padding-left:20px; font-size:15px; color:var(--muted)}
+.verdict{font-weight:600; font-size:15px; padding:4px 10px; border-radius:8px; display:inline-block}
+.verdict.pass{color:var(--good); background:color-mix(in srgb, var(--good) 14%, transparent)}
+.verdict.fail{color:var(--teach); background:color-mix(in srgb, var(--teach) 14%, transparent)}
+.ruled{font-size:15px; color:var(--muted); margin:0; padding-left:18px}
+.parts{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.parts span{font-size:14px; font-weight:600; padding:6px 10px; border-radius:8px; border:1px dashed var(--line); color:var(--faint)}
+.parts span.done{border-style:solid; border-color:var(--good); color:var(--good)}
+.parts span.now{border-style:solid; border-color:var(--accent); color:var(--accent)}
+
+/* ---------- skills map ---------- */
+.fit{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; align-items:start}
+@media (max-width:860px){ .fit{grid-template-columns:1fr; gap:16px} }
+.venn{max-width:460px; width:100%; margin:0 auto}
+.venn svg{width:100%; height:auto; display:block}
+.venn .c{fill-opacity:var(--circle-fill); stroke-width:2; transition:fill-opacity .2s, stroke-opacity .2s}
+.venn .c.build{fill:var(--build); stroke:var(--build)} .venn .c.teach{fill:var(--teach); stroke:var(--teach)}
+.venn .c.coach{fill:var(--coach); stroke:var(--coach)} .venn .c.apply{fill:var(--apply); stroke:var(--apply)}
+.venn .c.on{fill-opacity:var(--circle-on)} .venn .c.off{fill-opacity:.04; stroke-opacity:.35}
+.venn .jp{fill:none; stroke:var(--accent); stroke-width:2.4; stroke-dasharray:6 5; opacity:0; transition:opacity .35s}
+.venn .jp.on{opacity:1}
+.venn .jhead{fill:var(--accent)}
+.venn .hl{fill:var(--ink); fill-opacity:.14; pointer-events:none}
+.venn .big{font:600 24px var(--body); fill:var(--ink); pointer-events:none}
+.venn .lab{font:600 15px var(--body); fill:var(--ink); pointer-events:none}
+.venn .lab.sm{font-size:14px}
+.venn .lab.xs{font-size:13px}
+@keyframes chIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.explain.in > *{animation:chIn .28s ease both}
+@media (prefers-reduced-motion: reduce){ .explain.in > *{animation:none} }
+.venn .hit{fill:transparent; cursor:pointer}
+.venn .tgt{outline:none; cursor:pointer}
+.venn .tgt:focus-visible .ring{stroke:var(--accent); stroke-width:3; fill:none}
+.venn .ring{fill:none; stroke:transparent}
+.explain{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; min-width:0}
+.explain .which{display:flex; gap:8px; align-items:center; font-size:14px; font-weight:600; color:var(--faint)}
+.explain .which i{width:10px; height:10px; border-radius:50%; display:inline-block}
+.explain h3{font-size:24px; margin:6px 0}
+.explain p{color:var(--muted)}
+.explain ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+.explain li{font-size:15px}
+.skills{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:0; border-top:1px solid var(--line)}
+.skills li{border-bottom:1px solid var(--line)}
+.skills button{all:unset; box-sizing:border-box; cursor:pointer; width:100%; min-height:52px; display:grid; grid-template-columns:14px 70px minmax(0,1fr); gap:12px; align-items:center; padding:10px 4px}
+.skills button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+.skills button[aria-pressed="true"]{background:var(--band)}
+.skills i{width:12px; height:12px; border-radius:50%}
+.skills b{font:600 17px var(--body)}
+.story{counter-reset:none}
+.story button{grid-template-columns:14px 118px minmax(0,1fr)}
+.story .yr{display:block; font-size:13px; font-weight:600; color:var(--faint); letter-spacing:.02em}
+@media (max-width:480px){ .story button{grid-template-columns:14px minmax(0,1fr); row-gap:2px} .story button span.txt{grid-column:2} }
+.prompt-line{font-weight:600; color:var(--accent); margin-top:4px}
+.explain p + p{margin-top:10px}
+.explain .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.skills span{font-size:15px; color:var(--muted)}
+
+/* ---------- credentials + contact ---------- */
+.cred.wide{grid-column:span 2}
+@media (max-width:480px){ .cred.wide{grid-column:auto} }
+.creds{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface)}
+@media (max-width:860px){ .creds{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .creds{grid-template-columns:1fr} }
+.cred{padding:18px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); display:grid; gap:4px; align-content:start}
+.cred b{font:600 18px var(--body)}
+.cred span{font-size:15px; color:var(--muted)}
+.contact{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:32px; align-items:start}
+@media (max-width:820px){ .contact{grid-template-columns:1fr} }
+.contact h2{font-size:clamp(30px,4vw,42px); margin-bottom:12px}
+.clinks{display:grid; gap:10px}
+.clinks a{display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:56px; padding:0 18px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none; font-weight:600}
+.clinks a:hover{border-color:var(--accent)}
+.clinks a span{font-weight:400; color:var(--muted); font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+footer{padding-block:28px 48px; font-size:14px; color:var(--faint); border-top:1px solid var(--line)}
+footer p{max-width:72ch}
+/* swipe file for selected work */
+.swipe{position:relative}
+.sw-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.sw-tabs button{font:600 14px var(--body); min-height:44px; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
+.sw-tabs button[aria-selected="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.sw-track{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:4px}
+.sw-track::-webkit-scrollbar{display:none}
+.sw-track:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:16px}
+.sw-slide{flex:0 0 100%; min-width:0; scroll-snap-align:start; display:flex}
+.sw-slide > .flag{flex:1}
+@media (max-width:700px){ .sw-slide{flex-basis:90%} .sw-tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none} .sw-tabs::-webkit-scrollbar{display:none} .sw-tabs button{flex:none; padding:8px 13px} }
+.flag dl{margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 14px; font-size:15px}
+.flag dt{font-weight:600; color:var(--ink)}
+.flag dd{margin:0; color:var(--muted)}
+.flag .art .diag{width:min(300px,90%); max-width:100%; height:auto; position:relative}
+.sw-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px}
+.sw-btn{width:48px; height:48px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:600 20px var(--body); cursor:pointer}
+.sw-btn:disabled{opacity:.35; cursor:default}
+.sw-dots{display:flex; gap:6px}
+.sw-dots i{width:8px; height:8px; border-radius:50%; background:var(--line); transition:width .2s}
+.sw-dots i.on{width:22px; border-radius:999px; background:var(--accent)}
+.sw-count{font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+.sw-hint{font-size:14px; color:var(--faint)}
+@media (prefers-reduced-motion: reduce){ .sw-track{scroll-behavior:auto} }
+
+/* ---------- selected work: picker + featured project ---------- */
+.picker{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px}
+@media (max-width:760px){ .picker{grid-template-columns:1fr; gap:8px} }
+.pk{all:unset; box-sizing:border-box; cursor:pointer; display:grid; gap:4px; padding:16px 18px; min-height:56px; border:1.5px solid var(--line); border-radius:16px; background:var(--surface); border-top:5px solid color-mix(in srgb, var(--pc) 45%, var(--line))}
+.pk:hover{border-color:var(--pc)}
+.pk:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.pk[aria-selected="true"]{border-color:var(--pc); border-top-color:var(--pc); box-shadow:inset 0 0 0 1px var(--pc); background:color-mix(in srgb, var(--pc) 7%, var(--surface))}
+.pk-cat{font-size:13px; font-weight:600; color:var(--pc)}
+.pk-name{font:600 20px var(--body); color:var(--ink)}
+.pk-line{font-size:15px; color:var(--muted)}
+@media (max-width:760px){ .pk{padding:12px 14px} .pk-line{display:none} }
+.proj{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px 30px; display:grid; gap:18px; scroll-margin-top:84px}
+@media (max-width:560px){ .proj{padding:20px 18px} }
+.proj + .proj{margin-top:16px}
+.proj-top{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:28px; align-items:start}
+@media (max-width:860px){ .proj-top{grid-template-columns:1fr; gap:18px} }
+.proj-txt{display:grid; gap:12px; align-content:start}
+.proj-meta{font-size:14px; font-weight:600; color:var(--pc)}
+.proj h3{font-size:clamp(26px,3vw,34px)}
+.proj-open{color:var(--muted); font-size:17px}
+.chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.chips li{font-size:14px; padding:5px 11px; border-radius:999px; background:color-mix(in srgb, var(--pc) 11%, transparent); color:var(--ink)}
+.proj-photo{margin:0}
+.proj-photo img{width:100%; height:auto; max-width:100%; aspect-ratio:4/3; object-fit:cover; object-position:30% 25%; border-radius:12px; display:block; border:1px solid var(--line)}
+.proj-photo figcaption{font-size:14px; color:var(--faint); margin-top:6px}
+.sub-label{font-size:14px; font-weight:600; color:var(--faint); letter-spacing:.02em; margin-bottom:-6px}
+.stages{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+@media (max-width:900px){ .stages{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:460px){ .stages{grid-template-columns:1fr} }
+.stages li{display:grid; gap:4px; align-content:start}
+.stages img{width:100%; height:auto; max-width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:10px; border:1px solid var(--line); background:#fff; margin-bottom:6px}
+.stages img.doc{object-fit:contain; padding:4px}
+.stages b{font:600 17px var(--body)}
+.stages span{font-size:14px; color:var(--muted)}
+.reflect{border-left:4px solid var(--pc); background:var(--band); border-radius:0 12px 12px 0; padding:14px 16px}
+.reflect b{display:block; margin-bottom:4px}
+.reflect p{color:var(--muted); font-size:15px}
+.proj-links{display:flex; flex-wrap:wrap; gap:10px}
+.convo{background:var(--band); border-radius:16px; padding:16px; display:grid; gap:10px}
+.convo-label{font-size:14px; font-weight:600; color:var(--faint)}
+.msg{border-radius:12px; padding:12px 14px; font-size:15px; max-width:100%}
+.msg small{display:block; font-size:13px; font-weight:600; color:var(--faint); margin-bottom:3px}
+.msg.me{background:var(--surface); border:1px solid var(--line); margin-right:14%}
+.msg.ai{background:color-mix(in srgb, var(--build) 10%, var(--surface)); border:1px solid color-mix(in srgb, var(--build) 35%, var(--line)); margin-left:6%}
+.msg.ai p + p{margin-top:6px}
+.msg .pass{color:var(--good); font-weight:600}
+.flowline{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.flowline li{font-size:14px; padding:8px 12px; border-radius:10px; background:var(--band); border:1px solid var(--line)}
+.flowline li:not(:last-child)::after{content:"→"; margin-left:10px; color:var(--pc)}
+.flowline li{display:inline-flex; align-items:center}
+.flowline li.you{background:color-mix(in srgb, var(--coach) 14%, var(--surface)); border-color:color-mix(in srgb, var(--coach) 40%, var(--line)); font-weight:600}
+details.built{border:1px solid var(--line); border-radius:12px; background:var(--bg)}
+details.built summary{cursor:pointer; min-height:48px; display:flex; align-items:center; padding:0 16px; font-weight:600; color:var(--accent)}
+.built-in{padding:4px 16px 16px; display:grid; gap:14px}
+.arch .diag{width:min(420px,100%); height:auto; display:block}
+.two-col{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px}
+@media (max-width:700px){ .two-col{grid-template-columns:1fr} }
+.two-col ul{margin:6px 0 0; padding-left:18px; display:grid; gap:6px; font-size:15px; color:var(--muted)}
+.two-col ul b{color:var(--ink)}
+.built-in .note{font-size:14px; color:var(--muted)}
+.moment{background:color-mix(in srgb, var(--coach) 9%, var(--surface)); border:1px solid color-mix(in srgb, var(--coach) 30%, var(--line)); border-radius:16px; padding:18px; display:grid; gap:10px; font-size:16px}
+.coachline{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; counter-reset:c}
+@media (max-width:860px){ .coachline{grid-template-columns:1fr 1fr} }
+@media (max-width:460px){ .coachline{grid-template-columns:1fr} }
+.coachline li{counter-increment:c; background:var(--band); border-radius:12px; padding:12px 14px; display:grid; gap:4px; border-top:3px solid var(--pc)}
+.coachline li b::before{content:counter(c) ". "; color:var(--pc)}
+.coachline span{font-size:14px; color:var(--muted)}
+.others{margin-top:36px}
+.others h3{font-size:22px; margin-bottom:8px}
+.orow{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:6px 24px; padding:14px 0; border-bottom:1px solid var(--line)}
+@media (max-width:700px){ .orow{grid-template-columns:1fr} }
+.orow p{color:var(--muted); font-size:15px}
+.ostat{font-size:15px}
+.st{display:inline-block; font-size:13px; font-weight:700; padding:3px 9px; border-radius:999px; margin-right:6px}
+.st.live{color:var(--good); background:color-mix(in srgb, var(--good) 14%, transparent)}
+.st.tested{color:var(--build); background:color-mix(in srgb, var(--build) 14%, transparent)}
+.st.proposed{color:var(--warn); background:color-mix(in srgb, var(--warn) 16%, transparent)}
+
+/* ---------- v4: stats, thumbnails, disclosures, rhythm ---------- */
+.block{padding-block:80px}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 26px}
+@media (max-width:480px){ .stats{grid-template-columns:1fr} }
+.stat{display:grid; gap:4px; align-content:start; padding:14px 16px; border-radius:12px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--c); text-decoration:none; color:var(--ink); min-height:44px}
+.stat:hover{border-color:var(--c)}
+.stat{background:color-mix(in srgb, var(--c) 8%, var(--surface))}
+.stat b{color:var(--c)}
+.stat .sk{font-style:normal; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--c)}
+@media (max-width:480px){ .stat .sk{grid-column:1/-1} }
+.stat b{font:600 clamp(26px,3.2vw,36px)/1 var(--display); font-variant-numeric:tabular-nums}
+.stat span{font-size:14px; line-height:1.4; color:var(--muted)}
+@media (max-width:480px){ .stat{grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px} .stat b{min-width:3.2em} }
+.pk{grid-template-columns:1fr; align-content:start}
+.pk-img{display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:var(--band); margin-bottom:8px}
+.pk-img img{width:100%; height:100%; object-fit:cover; display:block}
+.pk-svg svg{width:100%; height:100%; display:block}
+.pk-body{display:grid; gap:4px}
+@media (max-width:760px){ .pk{grid-template-columns:88px minmax(0,1fr); gap:12px; align-items:center} .pk-img{margin:0; aspect-ratio:4/3} }
+details.more{border:1px solid var(--line); border-radius:12px; background:var(--bg)}
+details.more > summary{cursor:pointer; list-style:none; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 16px; font-weight:600; color:var(--accent)}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::after{content:"+"; font:500 20px var(--body); color:var(--accent)}
+details.more[open] > summary::after{content:"\2212"}
+details.more > summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:12px}
+details.more[open]{padding-bottom:16px}
+details.more > :not(summary){margin-left:16px; margin-right:16px}
+.more-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; align-items:start}
+.more-row details[open]{grid-column:1/-1}
+.more-p{color:var(--muted); font-size:16px}
+.more-p + .coachline{margin-top:12px}
+.explain details.ch-more{margin-top:12px}
+.explain details.ch-more p{margin-top:10px}
+.inline-more{margin-top:6px}
+.inline-more summary{cursor:pointer; color:var(--build); font-weight:600; font-size:14px; min-height:36px; display:inline-flex; align-items:center}
+.inline-more p{margin-top:4px}
+.circle-art{width:min(220px,70%); height:auto; display:block; margin:0 auto 4px}
+.cred details.more{margin-top:8px}
+.cred details.more > summary{min-height:44px; font-size:14px}
+.others details.orow{display:block; padding:0; border-bottom:1px solid var(--line)}
+.others details.orow > summary{cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; min-height:56px; padding:10px 0}
+.others details.orow > summary::-webkit-details-marker{display:none}
+.others details.orow > summary b{font-weight:600; margin-right:auto}
+.others details.orow > summary::after{content:"+"; color:var(--accent); font:500 20px var(--body)}
+.others details.orow[open] > summary::after{content:"\2212"}
+.others details.orow > summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.others details.orow p{color:var(--muted); font-size:15px; padding:0 0 14px}
+.steps.collapsed .eg{display:none}
+#egToggle{margin-top:4px}
+.proj .proj-links{margin-top:4px}
+.also-note{font-size:14px; color:var(--muted); padding:12px 0 4px}
+.also-h{margin-top:22px}
+.proj-photo.full img{aspect-ratio:auto; object-fit:contain}
+.said{margin:4px 0 0; padding:12px 16px; border-left:3px solid var(--pc); background:color-mix(in srgb, var(--pc) 7%, transparent); border-radius:0 12px 12px 0}
+.said p{font:italic 400 clamp(18px,2vw,21px)/1.45 var(--display); color:var(--ink)}
+.said cite{display:block; margin-top:6px; font-style:normal; font-size:14px; color:var(--muted)}
+.bgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+@media (max-width:860px){ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .bgrid{grid-template-columns:1fr} }
+details.bcard{background:var(--surface); border:1px solid var(--line); border-radius:12px}
+details.bcard summary{cursor:pointer; list-style:none; display:grid; gap:4px; padding:14px 16px; min-height:44px}
+details.bcard summary::-webkit-details-marker{display:none}
+details.bcard summary b{font-weight:600}
+details.bcard[open]{border-color:var(--accent)}
+details.bcard p{padding:0 16px 14px; font-size:15px; color:var(--muted)}
+.bst{font-size:14px; color:var(--muted); display:flex; align-items:center; gap:6px}
+.bst::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--faint); flex:none}
+.bst.live::before{background:var(--good)} .bst.tested::before{background:var(--build)} .bst.proposed::before{background:var(--warn)}
+details.bcard.prop{margin-top:10px}
+#tiles .tile .t{display:grid; gap:2px; justify-content:start}
+#tiles .tile h3{font-size:19px}
+#tiles .tile .acts{flex-direction:column; align-items:flex-start; gap:2px}
+.story-sep{font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--faint); padding:14px 4px 6px; border-bottom:1px solid var(--line)}
+.ch-cta{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.ch-cta.main .btn{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.mtl-h{font-size:22px; margin:40px 0 18px}
+.mtl{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.8fr) repeat(2,minmax(0,1fr)); position:relative}
+.mtl::before{content:""; position:absolute; left:0; right:0; top:39px; height:2px; background:var(--line)}
+.mtl li{position:relative; display:grid; gap:3px; align-content:start; padding:0 12px 0 0}
+.mtl li::before{content:""; display:block; width:14px; height:14px; border-radius:50%; background:var(--c); box-shadow:0 0 0 4px var(--bg); margin:25px 0 10px; position:relative; order:-1}
+.mtl .d{font-size:13px; font-weight:700; color:var(--c); position:absolute; top:0; left:0; white-space:nowrap}
+.mtl b{font:600 17px var(--body)}
+.mtl .w{font-size:14px; color:var(--ink)}
+.mtl .f{font-size:14px; color:var(--muted); line-height:1.4}
+.mtl li.gap{--c:var(--faint)}
+.mtl li.gap::before{background:var(--bg); border:2px dashed var(--faint); width:10px; height:10px}
+.mtl li.gap .f{font-style:italic}
+@media (max-width:900px){
+  .mtl{grid-template-columns:1fr; gap:18px; padding-left:26px}
+  .mtl::before{left:6px; right:auto; top:6px; bottom:6px; width:2px; height:auto}
+  .mtl li{padding:0}
+  .mtl li::before{position:absolute; left:-26px; top:3px; margin:0}
+  .mtl .d{position:static}
+}
+@media (max-width:860px){ .creds{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.mtl-h.first{margin-top:4px}
+.creds.after{margin-top:40px}
+
+/* ---------- 29 Nov refinement: type scale, spacing, calmer weight ---------- */
+.head{gap:10px}
+.head .lede{margin-top:2px}
+.venn .big,.venn .lab{paint-order:stroke; stroke:var(--bg); stroke-width:3px; stroke-linejoin:round; stroke-opacity:.7}
+.venn-cap{font-size:14px; color:var(--faint); text-align:center; margin-top:8px}
+.explain details.ch-more{border:0; background:none; border-radius:0}
+.explain details.ch-more > summary{min-height:40px; padding:0; justify-content:flex-start; gap:6px; font-size:15px}
+.explain details.ch-more[open]{padding-bottom:0}
+.explain details.ch-more > :not(summary){margin-left:0; margin-right:0}
+.picker{gap:10px}
+.pk{grid-template-columns:84px minmax(0,1fr); gap:14px; align-items:center; padding:10px 14px 10px 10px; border-top-width:1.5px}
+.pk[aria-selected="true"]{border-top-color:var(--pc)}
+.pk-img{margin:0; aspect-ratio:4/3; border-radius:8px}
+.pk-name{font-size:18px}
+@media (max-width:760px){ .pk{grid-template-columns:72px minmax(0,1fr)} }
+.reflect-line{font-size:15px; color:var(--muted); border-left:3px solid var(--pc); padding:2px 0 2px 12px; max-width:72ch}
+.reflect-line b{color:var(--ink)}
+.meta-name{margin-top:12px; font-size:15px; color:var(--muted)}
+.meta-name b{color:var(--ink)}
+#teach .head{margin-bottom:24px}
+#mentoring{scroll-margin-top:96px}
+#tiles .tile .acts{flex-direction:row; align-items:center; gap:14px}
+@media (max-width:480px){
+  .stat{grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:14px; row-gap:2px; padding:12px 14px}
+  .stat b{grid-row:1/3; align-self:center}
+  .stat .sk{grid-column:2}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .step{padding:16px 14px}
+  .step h3{font-size:22px}
+  .step .rule{font-size:15px}
+}
+@media (max-width:640px){ .mazewrap > div:last-child{order:-1} }
+
+
+/* ---------- selected work v5: skill-led tabs, four-question projects, supporting examples ---------- */
+.pk-skill{font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--pc)}
+.pk .pk-cat{color:var(--muted); font-weight:500}
+.facts{margin:0; display:grid; grid-template-columns:7.5em minmax(0,1fr); gap:10px 16px; font-size:16px; line-height:1.5}
+.facts dt{font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--faint); padding-top:3px}
+.facts dd{margin:0; color:var(--ink)}
+@media (max-width:480px){ .facts{grid-template-columns:1fr; gap:2px} .facts dd{margin-bottom:10px} }
+.proj > details.more{margin-top:2px}
+.explore{display:grid; gap:16px; padding-top:4px}
+.explore .coachline{margin:0}
+.sgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px}
+@media (max-width:860px){ .sgrid{grid-template-columns:1fr} }
+.scard{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; display:grid; gap:10px; align-content:start}
+.scard h4{font:600 20px/1.25 var(--body); margin:0}
+.scard p{font-size:15px; color:var(--muted)}
+.scard .bst{font-size:14px}
+.scard a{font-weight:600; font-size:15px; justify-self:start; min-height:32px; display:inline-flex; align-items:center}
+.others h3{font-size:clamp(22px,2.4vw,26px)}
+
+/* ---------- how I teach v2: a connected journey ---------- */
+#teach.band::before{display:none}
+#teach{padding-block:88px}
+#teach .head{margin-bottom:44px; max-width:none}
+#teach .head h2{max-width:26ch}
+#teach .head .lede{max-width:52ch}
+.journey{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:40px; position:relative}
+.journey::before{content:""; position:absolute; top:22px; left:22px; right:calc((100% - 120px) / 4 - 22px); height:2px; background:linear-gradient(90deg,var(--mat1),var(--mat2),var(--mat3),var(--mat4)); opacity:.9}
+.journey li{position:relative; display:grid; gap:10px; align-content:start}
+.jn{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--band); border:2px solid var(--c); font:600 14px var(--mono); color:var(--ink); position:relative; z-index:1; margin-bottom:14px}
+.journey h3{font-size:clamp(26px,2.6vw,32px)}
+.journey p{color:var(--muted); font-size:16px; line-height:1.55; max-width:28ch}
+.philosophy{margin:64px 0 0; padding-top:36px; border-top:1px solid var(--line); font:italic 400 clamp(22px,2.6vw,30px)/1.45 var(--display); color:var(--ink); max-width:32ch}
+@media (max-width:760px){
+  #teach{padding-block:64px}
+  #teach .head{margin-bottom:32px}
+  .journey{grid-template-columns:minmax(0,1fr)}
+  .journey::before{display:none}
+  .journey li:not(:last-child)::after{content:""; position:absolute; left:21px; top:46px; bottom:2px; width:2px; background:linear-gradient(180deg,var(--c),color-mix(in srgb, var(--c) 40%, transparent))}
+  .journey li{grid-template-columns:44px minmax(0,1fr); column-gap:18px; row-gap:4px; padding-bottom:30px}
+  .journey li:last-child{padding-bottom:0}
+  .jn{grid-row:1/3; margin:0}
+  .journey h3{font-size:24px; padding-top:6px}
+  .journey p{max-width:none}
+  .philosophy{margin-top:44px; padding-top:28px}
+}
+
+/* ---------- type v2 (30 Nov): Instrument Serif for display, Geist for everything else ---------- */
+body{font:16.5px/1.65 var(--body); letter-spacing:-.003em; font-synthesis:none}
+h1,h2{font-family:var(--display); font-weight:400; letter-spacing:-.012em; line-height:1.04}
+h3,h4{font-family:var(--body); font-weight:600; letter-spacing:-.015em; line-height:1.25}
+.hero h1{font-size:clamp(42px,5.6vw,70px); max-width:17ch; margin-bottom:20px}
+.hero h1 .mark{white-space:nowrap}
+.venn .lab{font-weight:500}
+.hero h1 .mark{background:none; padding:0; font-style:italic; color:var(--accent)}
+.hero .sub{font-size:18px; line-height:1.6}
+.head h2{font-size:clamp(36px,4.6vw,56px)}
+.contact h2{font-size:clamp(36px,4.6vw,54px)}
+.kicker,.role{font:600 12.5px/1.4 var(--body); letter-spacing:.09em; text-transform:uppercase}
+.role{color:var(--muted); margin-bottom:18px}
+.kicker{margin-bottom:10px}
+.top .name{font:400 24px var(--display); letter-spacing:-.01em}
+.top nav a{font-size:14.5px}
+.btn{border-radius:10px; letter-spacing:-.005em}
+.stat b{font:400 clamp(38px,4.2vw,50px)/1 var(--display); letter-spacing:-.01em}
+.stat .sk{font-size:11.5px; letter-spacing:.09em}
+.venn .big{font:400 30px var(--display)}
+.explain h3{font-family:var(--display); font-weight:400; font-size:clamp(28px,2.8vw,34px); line-height:1.08; letter-spacing:-.01em}
+.proj h3{font-family:var(--display); font-weight:400; font-size:clamp(32px,3.6vw,44px); line-height:1.05; letter-spacing:-.012em}
+.pk-name{font-size:17px; letter-spacing:-.015em}
+.pk-skill{font-size:11.5px; letter-spacing:.09em}
+.proj-meta{font-size:13px; letter-spacing:.02em}
+.facts dt{font-size:11.5px; letter-spacing:.09em}
+.said p{font:italic 400 clamp(21px,2.2vw,25px)/1.3 var(--display); letter-spacing:-.005em}
+.others h3{font-family:var(--display); font-weight:400; font-size:clamp(28px,3vw,36px); letter-spacing:-.01em}
+.scard h4{font-size:17px; letter-spacing:-.015em}
+.fhead h3{font-size:19px}
+.journey h3{font-family:var(--display); font-weight:400; font-size:clamp(32px,3.2vw,40px); letter-spacing:-.01em; line-height:1.05}
+.jn{font:600 13px var(--mono)}
+.philosophy{font:italic 400 clamp(28px,3.2vw,40px)/1.22 var(--display); letter-spacing:-.01em; max-width:30ch}
+.mtl b{font-size:16px; letter-spacing:-.01em}
+.mtl .d{font-size:12px; letter-spacing:.04em}
+.cred b{font-size:16px; letter-spacing:-.01em}
+.named h4{font-size:17px}
+.flash{font-size:18px; letter-spacing:-.01em}
+.philosophy{text-wrap:balance}
+p,.lede,.sub{text-wrap:pretty}
+@media (max-width:760px){ .journey h3{font-size:30px; padding-top:2px} .hero h1{max-width:none} }
+
+/* ---------- 30 Nov review edits ---------- */
+.fhead{align-items:flex-start}
+.exp{font:600 11.5px/1.4 var(--body); letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+.fdesc{color:var(--muted); font-size:15px; margin-top:4px}
+.featured h3{font-family:var(--display); font-weight:400; font-size:clamp(28px,3vw,34px); letter-spacing:-.01em; line-height:1.05}
+.cstep{margin-top:20px; padding-top:16px; border-top:1px solid var(--line)}
+.hint{margin-top:8px; padding:10px 14px; border-left:3px solid var(--build); background:color-mix(in srgb, var(--build) 8%, transparent); border-radius:0 10px 10px 0; font-size:15px}
+.hints + .linkbtn{margin-top:4px}
+#mc > .reflect-line{margin-top:2px}
+.sub-h{font-size:15px; font-weight:600; color:var(--muted); letter-spacing:.01em; margin:0 0 14px}
+.creds + .sub-h{margin-top:44px}
+#quals{scroll-margin-top:96px}
+
+/* ---------- type v3 (30 Nov): Satoshi, the typeface used on techunit.io ---------- */
+
+:root{--display:"Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; --body:"Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:ui-monospace, "SF Mono", Menlo, monospace}
+body{font:17px/1.6 var(--body); letter-spacing:0}
+h1,h2,.top .name,.stat b,.venn .big,.explain h3,.proj h3,.others h3,.journey h3,.featured h3{font-family:var(--display); font-weight:700; letter-spacing:-.03em}
+h3,h4{font-weight:700; letter-spacing:-.015em}
+.hero h1{font-size:clamp(38px,4.8vw,60px); line-height:1.06; max-width:17ch}
+.hero h1 .mark{font-style:normal}
+.hero .sub{font-size:18.5px}
+.head h2,.contact h2{font-size:clamp(30px,3.7vw,46px); line-height:1.08}
+.proj h3{font-size:clamp(26px,2.8vw,34px); line-height:1.1}
+.explain h3,.featured h3{font-size:clamp(23px,2.2vw,27px); line-height:1.15}
+.others h3{font-size:clamp(24px,2.4vw,30px)}
+.journey h3{font-size:clamp(26px,2.4vw,30px); line-height:1.1}
+.stat b{font-size:clamp(32px,3.6vw,42px); line-height:1}
+.venn .big{font-size:24px}
+.venn .lab{font-weight:700}
+.top .name{font-size:20px}
+.philosophy{font:500 clamp(24px,2.7vw,32px)/1.3 var(--display); letter-spacing:-.02em}
+.said p{font:500 clamp(18px,1.9vw,21px)/1.4 var(--display); letter-spacing:-.01em}
+.jn{font:700 13px var(--body)}
+.kicker,.role,.pk-skill,.facts dt,.exp,.stat .sk,.story-sep{font-weight:700}
+.pk-name,.scard h4,.cred b,.mtl b{font-weight:700}
+.btn{font-weight:700}
+@media (max-width:760px){ .journey h3{font-size:24px} }
+
+/* ---------- type v4 (30 Nov): Plus Jakarta Sans ---------- */
+:root{--display:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif}
+body{font-size:16.5px; line-height:1.65}
+h1,h2,.top .name,.stat b,.venn .big,.explain h3,.proj h3,.others h3,.journey h3,.featured h3{font-weight:800; letter-spacing:-.03em}
+.top .name{font-weight:800; font-size:19px}
+.hero h1{line-height:1.08}
+.philosophy{font-weight:600; letter-spacing:-.025em}
+.said p{font-weight:600}
+@media (max-width:480px){ .hero h1{font-size:34px} }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funmi-ai.github.io/portfolio/coaching/">
+<meta property="og:image" content="https://funmi-ai.github.io/portfolio/coaching/img/maze-mats.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top">Fattima Goffe</a>
+    <nav aria-label="On this page">
+      <a href="#fit">Story</a>
+      <a href="#work">Work</a>
+      <a href="#try">Try it</a>
+      <a href="#teach">How I teach</a>
+      <a href="#creds">Qualifications</a>
+    </nav>
+    <a class="btn" id="cvTop" href="#" target="_blank" rel="noopener" hidden>CV</a>
+    <a class="btn pri" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="role">AI coach &amp; trainer · Applied AI &amp; automation</p>
+      <h1>I build AI systems and help people <span class="mark">make sense</span> of them.</h1>
+      <p class="sub">I’ve always enjoyed the process of learning itself: the mental block, the creeping doubt, and then that moment when everything finally coalesces. There’s something particularly fulfilling about guiding someone towards that moment without robbing them of the discovery itself.</p>
+      <div class="stats" aria-label="At a glance">
+        <a class="stat" href="#mc" style="--c:var(--teach)"><i class="sk">AI training</i><b>50+</b><span>Professionals in one hands-on AI masterclass</span></a>
+        <a class="stat" href="#creds" style="--c:var(--coach)"><i class="sk">Facilitation</i><b>30+</b><span>Workshops I’ve designed and delivered</span></a>
+        <a class="stat" href="#also" style="--c:var(--build)"><i class="sk">Applied AI</i><b>15</b><span>AI agents, automations and learning tools built since 2025</span></a>
+      </div>
+      <div class="ctas">
+        <a class="btn pri" href="#work">See the work</a>
+        <a class="btn" href="#try">Try a 90-second exercise</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="img/maze-mats.jpg" width="900" height="1200" alt="Fattima teaching at the ProJourno masterclass, beside the puzzle mats laid out for the Maze">
+      <figcaption>Teaching the Maze, ProJourno masterclass, Tanzania</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SKILLS MAP ============ -->
+<section class="block" id="fit">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">How it all fits together</p>
+      <h2>It makes sense when you join the dots.</h2>
+      <p class="lede">My career hasn't followed a straight line. At different points, I've found myself studying people, teaching them, solving business problems and learning to build with AI. It's where those experiences overlap that I feel most at home.</p>
+    </div>
+    <div class="fit">
+      <div class="venn">
+        <svg id="venn" viewBox="0 0 400 400" role="group" aria-label="Skills map: Build, Teach, Coach and Apply, with their overlaps">
+          <defs>
+            <clipPath id="k-build"><circle cx="128" cy="200" r="104"/></clipPath>
+            <clipPath id="k-teach"><circle cx="200" cy="128" r="104"/></clipPath>
+            <clipPath id="k-coach"><circle cx="272" cy="200" r="104"/></clipPath>
+            <clipPath id="k-apply"><circle cx="200" cy="272" r="104"/></clipPath>
+          </defs>
+          <circle class="c build" cx="128" cy="200" r="104"/>
+          <circle class="c teach" cx="200" cy="128" r="104"/>
+          <circle class="c coach" cx="272" cy="200" r="104"/>
+          <circle class="c apply" cx="200" cy="272" r="104"/>
+          <g id="hl"></g>
+          <defs><marker id="jarrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" class="jhead"/></marker></defs>
+          <g id="journey">
+            <path class="jp" d="M368.2,164.2 A172,172 0 0 0 235.8,31.8" marker-end="url(#jarrow)"/>
+            <path class="jp" d="M164.2,31.8 A172,172 0 0 0 31.8,164.2" marker-end="url(#jarrow)"/>
+            <path class="jp" d="M31.8,235.8 A172,172 0 0 0 164.2,368.2" marker-end="url(#jarrow)"/>
+            <path class="jp" d="M200,334 L200,236" marker-end="url(#jarrow)"/>
+          </g>
+          <rect class="hit" id="vhit" x="0" y="0" width="400" height="400"/>
+          <text class="big" x="200" y="52" text-anchor="middle">Teach</text>
+          <text class="big" x="56" y="208" text-anchor="middle">Build</text>
+          <text class="big" x="344" y="208" text-anchor="middle">Coach</text>
+          <text class="big" x="200" y="364" text-anchor="middle">Apply</text>
+          <text class="lab" x="142" y="140" text-anchor="middle">tools for</text><text class="lab" x="142" y="158" text-anchor="middle">learning</text>
+          <text class="lab" x="258" y="140" text-anchor="middle">learning</text><text class="lab" x="258" y="158" text-anchor="middle">with support</text>
+          <text class="lab sm" x="258" y="242" text-anchor="middle">putting</text><text class="lab sm" x="258" y="257" text-anchor="middle">learning</text><text class="lab sm" x="258" y="272" text-anchor="middle">to work</text>
+          <text class="lab" x="142" y="250" text-anchor="middle">AI that does</text><text class="lab" x="142" y="268" text-anchor="middle">a real job</text>
+          <text class="lab" x="200" y="197" text-anchor="middle">adopting</text><text class="lab" x="200" y="215" text-anchor="middle">AI</text>
+          <g id="targets"></g>
+        </svg>
+        <p class="venn-cap">Tap a skill or an overlap to see where it shows up.</p>
+      </div>
+      <div>
+        <div class="explain" id="explain" aria-live="polite"></div>
+        <ol class="skills story" id="story" aria-label="The story, chapter by chapter"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Selected work</p>
+      <h2>What this looks like in practice.</h2>
+    </div>
+
+    <div class="picker" role="tablist" aria-label="Choose a project">
+      <button type="button" role="tab" class="pk" style="--pc:var(--teach)" data-p="mc" aria-selected="true" aria-controls="mc" id="tab-mc">
+        <span class="pk-img"><img src="img/projourno-logo.jpg" width="480" height="360" alt=""></span>
+        <span class="pk-body"><span class="pk-skill">Teach</span><span class="pk-name">ProJourno</span><span class="pk-cat">Learning design &amp; facilitation</span></span>
+      </button>
+      <button type="button" role="tab" class="pk" style="--pc:var(--build)" data-p="sidekick" aria-selected="false" aria-controls="sidekick" id="tab-sidekick">
+        <span class="pk-img pk-svg" aria-hidden="true"><svg viewBox="0 0 160 90"><rect x="8" y="10" width="96" height="24" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="16" y="26" font-size="9" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">10 minutes left…</text><rect x="44" y="42" width="108" height="38" rx="8" fill="color-mix(in srgb, var(--build) 14%, var(--surface))" stroke="var(--build)"/><text x="52" y="57" font-size="9" font-weight="600" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">Prompt Swap, 10 min</text><text x="52" y="71" font-size="8.5" fill="var(--good)" font-family="Plus Jakarta Sans, sans-serif">✓ plan checked</text></svg></span>
+        <span class="pk-body"><span class="pk-skill">Build</span><span class="pk-name">Workshop Sidekick</span><span class="pk-cat">Applied AI development</span></span>
+      </button>
+      <button type="button" role="tab" class="pk" style="--pc:var(--coach)" data-p="circle" aria-selected="false" aria-controls="circle" id="tab-circle">
+        <span class="pk-img pk-svg" aria-hidden="true"><svg viewBox="0 0 160 90" style="background:#000"><rect width="160" height="90" fill="#000"/><circle cx="80" cy="45" r="28" fill="none" stroke="#fff" stroke-width="1"/></svg></span>
+        <span class="pk-body"><span class="pk-skill">Coach</span><span class="pk-name">The Circle</span><span class="pk-cat">Coaching &amp; peer learning</span></span>
+      </button>
+    </div>
+
+    <!-- ProJourno -->
+    <article class="proj" id="mc" role="tabpanel" aria-labelledby="tab-mc" style="--pc:var(--teach)">
+      <div class="proj-top">
+        <div class="proj-txt">
+          <p class="proj-meta">ProJourno AI masterclass · Tanzania · May 2025</p>
+          <h3>Giving people something to discover.</h3>
+          <dl class="facts">
+            <dt>Context</dt><dd>A hands-on beginner AI masterclass for 50+ professionals, and the last session of the day.</dd>
+            <dt>What I did</dt><dd>Designed and delivered it, then gave one-to-one guidance as people applied AI to their own business ideas.</dd>
+            <dt>Approach</dt><dd>Activities before theory. I guided participants towards the concept before introducing it.</dd>
+          </dl>
+          <blockquote class="said"><p>“Fattima added another dimension to the day.”</p><cite>The ProJourno organiser, on my session</cite></blockquote>
+          <div class="proj-links">
+            <a class="btn small pri" href="https://funmi-ai.github.io/portfolio/ai-training/" target="_blank" rel="noopener">Walk through the session</a>
+            <a class="btn small" href="https://funmi-ai.github.io/portfolio/ai-training/pdf/ProJourno_Masterclass_Slides_and_Materials.pdf" target="_blank" rel="noopener">Slides and handouts (PDF)</a>
+          </div>
+        </div>
+        <figure class="proj-photo full"><img src="img/projourno-room.jpg" width="1400" height="933" alt="Fattima speaking to the room at the ProJourno masterclass, with participants seated and standing around her" loading="lazy"><figcaption>The ProJourno masterclass, Tanzania</figcaption></figure>
+      </div>
+      <p class="reflect-line"><b>What I’d do differently:</b> allow the full two hours and introduce a short activity at the beginning and end to check understanding.</p>
+      <details class="more"><summary>Explore the project</summary>
+        <div class="explore">
+          <ol class="stages">
+            <li><img src="img/maze-floor.jpg" width="840" height="560" alt="The puzzle mats laid out on the floor for the Maze" loading="lazy"><b>The Maze</b><span>Teams crossed puzzle mats without a map, using feedback to work out the route.</span></li>
+            <li><img class="doc" src="img/slide-input-output.jpg" width="960" height="452" alt="The slide from the session: Your Input = The Output, with the four team conditions: verbal, written, image, and written plus image" loading="lazy"><b>Build the Bot</b><span>Four teams received different instructions for building the same magnetic-tile bot.</span></li>
+            <li><img class="doc" src="img/slide-pro.jpg" width="960" height="452" alt="The PRO Framework slide from the session: Persona, Role and Output" loading="lazy"><b>Discovering PRO</b><span>Teams pieced prompts together using sentence cards before I introduced the Persona, Role and Output framework.</span></li>
+            <li><img class="doc" src="img/worksheet.jpg" width="762" height="378" alt="The top of the Prompt and Profit take-home worksheet" loading="lazy"><b>Making it personal</b><span>The final 20 minutes were dedicated to participants exploring their own business ideas with one-to-one guidance.</span></li>
+          </ol>
+        </div>
+      </details>
+    </article>
+
+    <!-- Workshop Sidekick -->
+    <article class="proj" id="sidekick" role="tabpanel" aria-labelledby="tab-sidekick" style="--pc:var(--build)">
+      <div class="proj-top">
+        <div class="proj-txt">
+          <p class="proj-meta">Workshop Sidekick · Built as a teaching demonstration</p>
+          <h3>When the lesson doesn’t go to plan.</h3>
+          <dl class="facts">
+            <dt>Context</dt><dd>After years of delivering workshops, I know how quickly a session can change: time runs short, laptops are missing, a group gets stuck.</dd>
+            <dt>What I did</dt><dd>Built an AI agent in n8n that suggests an activity to fit the time, group and equipment a facilitator has left.</dd>
+            <dt>Approach</dt><dd>Claude interprets the request and suggests an activity. Fixed rules check whether it fits, and the facilitator makes the final decision.</dd>
+          </dl>
+        </div>
+        <div class="convo" id="sk-response">
+          <p class="convo-label">A real run, recorded from the agent (shortened)</p>
+          <div class="msg me"><small>Facilitator</small>“I’m teaching 20 beginners about AI. I’ve got 10 minutes left and they’re struggling with prompting. What should I do?”</div>
+          <div class="msg ai"><small>Workshop Sidekick</small><p><b>Constraints I used:</b> 10 minutes left, 20 beginners, topic is prompting. You didn’t mention laptops, so I’ve assumed everyone has one. Tell me if that’s wrong and I’ll change the plan.</p>
+            <details class="inline-more"><summary>Read the full reply</summary><p><b>Prompt Swap, 10 minutes.</b> Each learner writes a prompt for one shared task, swaps with a partner, runs the prompt they received and reads the answer to its author. Then authors say what the AI got right or missed.</p></details>
+            <p class="pass">Checked: the plan passed on the first attempt.</p></div>
+        </div>
+      </div>
+      <details class="more" id="sk-built"><summary>Explore the project</summary>
+        <div class="explore built-in">
+          <ol class="flowline" aria-label="How it works">
+            <li>Facilitator’s message</li><li>Find suitable activities</li><li>Check the plan</li><li>Suggest an activity</li><li class="you">Facilitator decides</li>
+          </ol>
+          <div class="arch" aria-hidden="true"><svg viewBox="0 0 240 150" class="diag"><rect x="8" y="58" width="62" height="34" rx="7" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4"/><text x="39" y="79" text-anchor="middle" font-size="10" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">facilitator</text><path d="M70 75 H96" stroke="var(--faint)" stroke-width="1.4"/><rect x="96" y="54" width="60" height="42" rx="8" fill="var(--surface)" stroke="var(--build)" stroke-width="1.8"/><text x="126" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">agent</text><text x="126" y="86" text-anchor="middle" font-size="8" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif">Claude</text><path d="M156 66 L178 40 M156 75 H178 M156 84 L178 110" stroke="var(--faint)" stroke-width="1.4"/><rect x="178" y="26" width="56" height="26" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><text x="206" y="43" text-anchor="middle" font-size="8.5" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">find activity</text><rect x="178" y="62" width="56" height="26" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><text x="206" y="79" text-anchor="middle" font-size="8.5" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">get details</text><rect x="178" y="98" width="56" height="26" rx="6" fill="var(--surface)" stroke="var(--coach)" stroke-width="1.6"/><text x="206" y="115" text-anchor="middle" font-size="8.5" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">check plan</text><path d="M206 124 C206 146 126 146 126 98" fill="none" stroke="var(--coach)" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="100" y="112" width="52" height="22" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1"/><text x="126" y="126" text-anchor="middle" font-size="8" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">memory</text></svg></div>
+          <div class="two-col">
+              <div><b>What Claude decides</b><ul><li>Reads the facilitator’s message and works out the constraints, saying what it had to assume.</li><li>Chooses which tools to call and which activities to combine when one isn’t enough.</li><li>Repairs the plan if the check fails, then explains its suggestion.</li></ul></div>
+              <div><b>What the rules check</b><ul><li><b>The eight-activity library</b> gives the agent a defined set of activities, timings, equipment requirements and fallbacks to work with.</li><li><b>Find Activity</b> filters and ranks the library against the constraints.</li><li><b>Check Plan</b> tests the draft against fixed rules: time, devices and group size. Same input, same answer.</li><li><b>Short-term memory</b> keeps the last 10 turns of the conversation.</li></ul></div>
+            </div>
+          <p class="note">The facilitator always makes the final decision. Tested with real Claude runs, one per scenario.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- The Circle -->
+    <article class="proj" id="circle" role="tabpanel" aria-labelledby="tab-circle" style="--pc:var(--coach)">
+      <div class="proj-top">
+        <div class="proj-txt">
+          <p class="proj-meta">The Circle · Apr 2025 – Mar 2026</p>
+          <h3>Learning doesn’t end when the session does.</h3>
+          <dl class="facts">
+            <dt>Context</dt><dd>Five people learning AI, each working on projects of their own.</dd>
+            <dt>What I did</dt><dd>Started and ran a peer-learning group, with monthly sessions and support in between.</dd>
+            <dt>Approach</dt><dd>Start from what the person needs, then support them to build it themselves.</dd>
+          </dl>
+        </div>
+        <div class="moment">
+          <svg class="circle-art" viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" rx="12" fill="#000"/><circle cx="120" cy="75" r="44" fill="none" stroke="#fff" stroke-width="1"/></svg>
+          <blockquote class="said"><p>“I finally got my workflow working yesterday. More complicated than ever, but now the data is flowing through as intended.”</p><cite>Lauri, a member of The Circle, after moving from Make to n8n</cite></blockquote>
+        </div>
+      </div>
+      <details class="more"><summary>Explore the project</summary>
+        <div class="explore">
+          <p class="more-p">When a member’s Make automation stopped working, we explored whether a different approach would better suit what he was trying to build.</p>
+          <ol class="coachline">
+            <li><b>Understand the problem</b><span>What did he need the automation to do?</span></li>
+            <li><b>Reconsider the approach</b><span>Was patching the original setup still worth it?</span></li>
+            <li><b>Explore an alternative</b><span>We looked at what n8n could do for his case.</span></li>
+            <li><b>Support independent implementation</b><span>He built the service himself, with support when he needed it.</span></li>
+          </ol>
+          <p class="more-p"><b>What I learnt:</b> their questions made me examine my own understanding and find clearer ways to explain things. The learning was symbiotic.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- Supporting examples -->
+    <div class="others" id="also">
+      <h3>A few other ways I’ve put AI to work.</h3>
+      <div class="sgrid">
+        <article class="scard">
+          <h4>Exploring AI in education</h4>
+          <p>Designed nine interactive learning resources using Claude Code, experimenting with different ways to encourage independent thinking, exploration and problem-solving.</p>
+          <p class="bst live">Used in home education</p>
+        </article>
+        <article class="scard">
+          <h4>Building AI into my everyday work</h4>
+          <p>A seven-agent Claude Code system that supports my content workflow while keeping creative decisions in my hands.</p>
+          <p class="bst live">In daily use since October 2026</p>
+          <a href="https://github.com/Funmi-ai/threelittlereaders-agent-pipeline" target="_blank" rel="noopener">See the agents on GitHub</a>
+        </article>
+        <article class="scard">
+          <h4>Exploring AI in a business context</h4>
+          <p>A €15,000 lifecycle automation proposal developed through stakeholder conversations, balancing business needs, GDPR and technical considerations.</p>
+          <p class="bst proposed">Reached contract stage · Not signed or built</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARNING LAB ============ -->
+<section class="block" id="try">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Learning Lab</p>
+      <h2>Learning should be an experience.</h2>
+      <p class="lede">There’s only so long we can listen to someone explain a concept before our minds start to wander. I like to bring a little play and discovery into the learning process, creating opportunities for people to piece things together for themselves.</p>
+      <p class="lede">Have a go at two short exercises to experience how I teach and how I coach.</p>
+    </div>
+    <div class="featured">
+      <div class="fhead"><div><p class="exp">Experience my teaching</p><h3>The Maze</h3><p class="fdesc">Discover a concept through experimentation and feedback.</p></div><span class="meta">90 seconds</span></div>
+      <div id="featBody"></div>
+    </div>
+    <div class="featured">
+      <div class="fhead"><div><p class="exp">Experience my coaching</p><h3>Troubleshooting Lab</h3><p class="fdesc">Work through a technical problem with progressively more guidance.</p></div><span class="meta">3 minutes</span></div>
+      <div id="fixBody"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <p class="lab-invite">If you’d like to talk about bringing this approach to your team, I’d love to hear from you. <a href="#contact">Get in touch</a></p>
+  </div>
+</section>
+
+<!-- ============ HOW I TEACH ============ -->
+<section class="band" id="teach">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">How I teach</p>
+      <h2>How I help people put their learning into practice.</h2>
+      <p class="lede">If you’ve tried the Maze, you’ve already experienced the first two steps.</p>
+    </div>
+    <ol class="journey" aria-label="Four stages, from discovery to understanding">
+      <li style="--c:var(--mat1)"><span class="jn" aria-hidden="true">01</span><h3>Discover</h3><p>Give people something to work out before introducing the theory.</p></li>
+      <li style="--c:var(--mat2)"><span class="jn" aria-hidden="true">02</span><h3>Name</h3><p>Connect what they’ve experienced to the concept behind it.</p></li>
+      <li style="--c:var(--mat3)"><span class="jn" aria-hidden="true">03</span><h3>Practise</h3><p>Work through it together, checking understanding and offering guidance where it’s needed.</p></li>
+      <li style="--c:var(--mat4)"><span class="jn" aria-hidden="true">04</span><h3>Apply</h3><p>Put their learning to work on something that matters to them, then reflect on what they’ve learnt.</p></li>
+    </ol>
+    <p class="philosophy">How much guidance I offer depends on the learner. The aim is to help them reach a point where they no longer need me.</p>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section class="block" id="creds">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Qualifications &amp; experience</p>
+      <h2>People development came before AI.</h2>
+    </div>
+        <h3 class="sub-h" id="quals">Qualifications and training</h3>
+    <div class="creds">
+      <div class="cred"><b>BSc Psychology (2:1)</b><span>University of Nottingham, 2010–2013</span></div>
+      <div class="cred"><b>AI Agent Developer Specialization</b><span>Vanderbilt University via Coursera, 2025</span></div>
+      <div class="cred"><b>Microsoft PL-900</b><span>Power Platform Fundamentals, in progress</span></div>
+      <div class="cred"><b>Safeguarding training</b><span>Completed with The Challenge, 2015</span></div>
+    </div>
+    <h3 class="sub-h">Mentoring and facilitation</h3>
+    <ol class="mtl" id="mentoring" aria-label="Mentoring and facilitation over the years">
+      <li style="--c:var(--coach)"><span class="d">Nov 2012–May 2013</span><b>Springboard</b><span class="w">Nottingham · Higher Education Mentor</span><span class="f">Voluntary. Helped 13–14 year olds make informed choices about their future</span></li>
+      <li style="--c:var(--coach)"><span class="d">Jul–Nov 2015</span><b>The Challenge</b><span class="w">London · Senior Mentor</span><span class="f">Mentored 12 young people aged 16–17</span></li>
+      <li style="--c:var(--coach)"><span class="d">Jun–Aug 2016</span><b>Maltalingua</b><span class="w">Malta · Group Facilitator</span><span class="f">Groups of 50–150 international students</span></li>
+      <li style="--c:var(--coach)"><span class="d">Sep–Dec 2016</span><b>Kalu Yala</b><span class="w">Panama · Student Counsellor</span><span class="f">On-call mentor, ages 18–25; created Table Talks</span></li>
+      <li style="--c:var(--coach)"><span class="d">2017–2020</span><b>Niumee</b><span class="w">Malta · Wellness Facilitator</span><span class="f">Three workshops a week, ages 12–18</span></li>
+      <li class="gap"><span class="d">2021–2025</span><span class="f">Career break, raising three young children</span></li>
+      <li style="--c:var(--coach)"><span class="d">Apr 2025–Mar 2026</span><b>The Circle</b><span class="w">AI peer-learning group</span><span class="f">Five members, monthly sessions</span></li>
+      <li style="--c:var(--teach)"><span class="d">May 2025</span><b>ProJourno</b><span class="w">Tanzania · AI masterclass</span><span class="f">50+ professionals, one-to-one guidance</span></li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<!-- Contact details: fill in CONTACT at the top of the first script below (email, linkedin, cv). Empty values are not shown. -->
+<section class="block" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="kicker">Get in touch</p>
+      <h2>I’d love to do more of this.</h2>
+      <p class="lede">I’m looking for opportunities to help people develop practical AI skills and the confidence to use them independently, through training, apprenticeship coaching and AI enablement.</p>
+    </div>
+    <div class="clinks" id="clinks">
+      <a href="https://github.com/Funmi-ai" target="_blank" rel="noopener">GitHub <span>github.com/Funmi-ai</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The ProJourno masterclass and the Vanderbilt certificate are under my former name, Fattima Mahdi (I have since married). Where Claude Code is mentioned, I designed and directed the work and Claude Code wrote the code.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Fill these in to show them on the page. Empty strings are hidden. */
+  var CONTACT={ email:'fattima.goffe@gmail.com', linkedin:'', cv:'cv/Fattima_Goffe_AI_Coach_CV.pdf' };
+  var cl=document.getElementById('clinks');
+  function add(href,label,shown,ext){ var a=document.createElement('a'); a.href=href; if(ext){a.target='_blank'; a.rel='noopener';} a.innerHTML=label+' <span></span>'; a.querySelector('span').textContent=shown; cl.insertBefore(a, cl.firstChild); }
+  if(CONTACT.cv){ add(CONTACT.cv,'CV','Download (PDF, 2 pages)',true); ['cvTop'].forEach(function(id){ var a=document.getElementById(id); if(!a) return; a.href=CONTACT.cv; a.hidden=false; }); }
+  if(CONTACT.linkedin) add(CONTACT.linkedin,'LinkedIn',CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/,''),true);
+  if(CONTACT.email) add('mailto:'+CONTACT.email,'Email',CONTACT.email,false);
+
+  /* current-section highlight in the header */
+  var navLinks=[].slice.call(document.querySelectorAll('.top nav a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ navLinks.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href')==='#'+e.target.id?'true':'false'); }); } }); },{rootMargin:'-40% 0px -55% 0px'});
+    ['fit','work','try','teach','creds'].forEach(function(id){ var s=document.getElementById(id); if(s) io.observe(s); });
+  }
+
+  /* ---------- skills map ---------- */
+  var ORDER=['build','teach','coach','apply'];
+  var COL={build:'var(--build)',teach:'var(--teach)',coach:'var(--coach)',apply:'var(--apply)'};
+  var NAME={build:'Build',teach:'Teach',coach:'Coach',apply:'Apply'};
+  var REG={
+    build:{t:'Build',x:56,y:200,s:'Agents and workflows in n8n, Make and Claude Code, tested until they behave.',ev:[['Workshop Sidekick','#sidekick'],['Seven-agent content system','#also'],['52-node n8n workflow','#also']]},
+    teach:{t:'Teach',x:200,y:56,s:'Sessions where people work the idea out before I give it a name.',ev:[['ProJourno AI masterclass','#mc'],['Workshops for young people, 2015–2020','#creds']]},
+    coach:{t:'Coach',x:344,y:200,s:'One-to-one support that starts from where the person actually is.',ev:[['The Circle','#circle'],['Mentoring young people, 2015–2020','#creds']]},
+    apply:{t:'Apply',x:200,y:356,s:'Starting from the business problem, then deciding where AI genuinely helps.',ev:[['€15,000 automation proposal (not signed)','#also'],['52-node n8n workflow','#also']]},
+    'build+teach':{t:'Tools for learning',x:142,y:150,s:'Building tools and exercises that help people learn AI, and help the people teaching it.',ev:[['Workshop Sidekick','#sidekick'],['The Learning Lab','#try']]},
+    'teach+coach':{t:'Learning with support',x:258,y:150,s:'Teaching a group, then staying with each person while they try it for themselves.',ev:[['ProJourno AI masterclass','#mc'],['Mentoring young people, 2015–2020','#creds']]},
+    'coach+apply':{t:'Putting learning to work',x:258,y:260,s:'Helping someone use what they know on a real problem of their own.',ev:[['The Circle','#circle']]},
+    'build+apply':{t:'AI that does a real job',x:142,y:260,s:'Systems that handle actual work, starting from what someone needs.',ev:[['Seven-agent content system','#also'],['52-node n8n workflow','#also'],['€15,000 automation proposal (not signed)','#also']]},
+    all:{t:'Adopting AI',x:200,y:205,s:'Where all four meet: building the tools, teaching the ideas, coaching the person, and keeping it tied to a real problem. This is the work I’m looking for.',ev:[['ProJourno AI masterclass','#mc'],['How I teach','#teach']]}
+  };
+  var svg=document.getElementById('venn'), hl=document.getElementById('hl'), exp=document.getElementById('explain'), NS='http://www.w3.org/2000/svg';
+  var circles={}; [].forEach.call(svg.querySelectorAll('.c'),function(c){ circles[c.classList[1]]=c; });
+  function setOf(k){ return k==='all'?ORDER.slice():k.split('+'); }
+  var CH_OF={coach:0,teach:1,build:2,apply:3,all:4};
+  function show(k){
+    if(k in CH_OF){ chapter(CH_OF[k]); return; }
+    var r=REG[k], set=setOf(k);
+    [].forEach.call(document.querySelectorAll('#journey .jp'),function(x){x.classList.remove('on');});
+    hl.innerHTML='';
+    if(set.length>1){ var cur=document.createElementNS(NS,'rect'); cur.setAttribute('width',400); cur.setAttribute('height',400); cur.setAttribute('class','hl');
+      set.forEach(function(s){ var g=document.createElementNS(NS,'g'); g.setAttribute('clip-path','url(#k-'+s+')'); g.appendChild(cur); cur=g; }); hl.appendChild(cur); }
+    ORDER.forEach(function(s){ circles[s].classList.toggle('on',set.indexOf(s)>-1); circles[s].classList.toggle('off',set.indexOf(s)<0); });
+    var lab=k==='all'?'All four':set.map(function(s){return NAME[s];}).join(' + ');
+    exp.innerHTML='<p class="which">'+set.map(function(s){return '<i style="background:'+COL[s]+'"></i>';}).join('')+' '+lab+'</p><h3>'+r.t+'</h3><p>'+r.s+'</p><ul>'+r.ev.map(function(e){return '<li><a href="'+e[1]+'">'+e[0]+'</a></li>';}).join('')+'</ul>';
+    [].forEach.call(document.querySelectorAll('#skills button'),function(b){ b.setAttribute('aria-pressed', b.dataset.k===k?'true':'false'); });
+  }
+  /* focusable targets on each region label (44px+ hit area) */
+  var tg=document.getElementById('targets');
+  Object.keys(REG).forEach(function(k){
+    var r=REG[k], g=document.createElementNS(NS,'g'); g.setAttribute('class','tgt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+    g.setAttribute('aria-label', k in CH_OF ? (k==='all'?'All four':NAME[k])+': chapter '+(CH_OF[k]+1)+' of the story' : setOf(k).map(function(s){return NAME[s];}).join(' and ')+': '+r.t);
+    var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',r.x); c.setAttribute('cy',r.y); c.setAttribute('r',30); c.setAttribute('class','hit');
+    var ring=document.createElementNS(NS,'circle'); ring.setAttribute('cx',r.x); ring.setAttribute('cy',r.y); ring.setAttribute('r',30); ring.setAttribute('class','ring');
+    g.appendChild(c); g.appendChild(ring);
+    g.addEventListener('click',function(e){ e.stopPropagation(); show(k); });
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(k); } });
+    tg.appendChild(g);
+  });
+  /* a tap anywhere picks the nearest region label */
+  document.getElementById('vhit').addEventListener('click',function(e){
+    var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var best=null, bd=1e9; Object.keys(REG).forEach(function(k){ var r=REG[k], d=Math.hypot(p.x-r.x,p.y-r.y); if(d<bd){bd=d; best=k;} });
+    if(best) show(best);
+  });
+  /* ---------- the story: one skill at a time, lighting up the map ---------- */
+  var STORY=[
+    {k:"coach", show:[1], yr:"From 2010", short:"It began with understanding how people think.",
+     t:"It started with understanding people.",
+     s:"Studying psychology at Nottingham sparked my interest in how people think, learn and overcome challenges. A few years later, I was mentoring 12 young people through a development programme at The Challenge, including providing one-to-one support for a young person who didn't want to be there.\n\nI learnt that resistance usually has a reason, and that understanding it is often more valuable than trying to overcome it.",
+     ev:[["My mentoring experience", "#mentoring"]]},
+    {k:"teach", show:[1], yr:"2016–2020", short:"Then I found out how to reach a whole room.",
+     t:"No two rooms are the same.",
+     s:"In Panama, I created Table Talks, a weekly workshop where young adults could learn from and support one another. Later, in Malta, I delivered three workshops a week, with a new group of young people every week.\n\nI got better at reading a room, recognising when something wasn't landing and finding another way in. Sometimes the best thing I could do was put my original plan aside.",
+     ev:[["How I teach today", "#teach"]]},
+    {k:"build", show:[1], yr:"From 2025", short:"Then it was my turn to be the beginner again.",
+     t:"Being the beginner again.",
+     s:"In 2025, while raising three young children, I began teaching myself AI automation. One of my first n8n workflows kept returning a single item instead of a list. I spent days examining its output before everything finally clicked. It also took about £100 in repeated API calls for me to learn to save my test data.\n\nToday, I build multi-agent systems, integrate APIs and design automation workflows. But I haven't forgotten what it feels like when none of it makes sense.",
+     ev:[["Workshop Sidekick", "#sidekick"], ["Seven-agent content system", "#also"]]},
+    {k:"apply", show:[2], yr:"From 2014", short:"Knowing how to build was only half the story.",
+     t:"The problem comes before the technology.",
+     s:"My background in digital marketing had already taught me to start with the business problem. AI gave me a new set of tools with which to solve it.\n\nWhen a member of The Circle found that his Make setup had stopped working, we went back to what he actually needed it to do. That helped us find a way forward with n8n.\n\nWorking with The Circle reinforced what digital marketing had already taught me: understanding what someone needs matters as much as knowing how to build it.",
+     ev:[["Commercial AI projects", "#also"], ["The Circle", "#circle"]]},
+    {k:"all", show:[0,1], yr:"Now", short:"It all came together in one room.",
+     t:"This is where I love to work.",
+     s:"During my <a href=\"#mc\">ProJourno AI masterclass</a>, every part of my career was in the room at once. I was drawing on everything I'd learnt about people, teaching, technology and problem-solving.\n\nI learnt to understand why someone was struggling before deciding how best to support them.",
+     ev:[["Experience how I teach", "#try"]]}
+  ];
+  var storyEl=document.getElementById('story'), cur=0;
+  function light(i){
+    [].forEach.call(document.querySelectorAll('#journey .jp'),function(x,j){ x.classList.toggle('on', j<i); });
+    var lit=[]; for(var j=0;j<=i && j<4;j++) lit.push(STORY[j].k);
+    if(STORY[i].k==='all') lit=ORDER.slice();
+    hl.innerHTML='';
+    if(STORY[i].k==='all'){ var c=document.createElementNS(NS,'rect'); c.setAttribute('width',400); c.setAttribute('height',400); c.setAttribute('class','hl'); ORDER.forEach(function(s){ var g=document.createElementNS(NS,'g'); g.setAttribute('clip-path','url(#k-'+s+')'); g.appendChild(c); c=g; }); hl.appendChild(c); }
+    ORDER.forEach(function(s){ circles[s].classList.toggle('on',s===STORY[i].k||STORY[i].k==='all'); circles[s].classList.toggle('off',lit.indexOf(s)<0); });
+  }
+  function chapter(i){
+    cur=i; var c=STORY[i]; light(i);
+    var dot=c.k==='all'?ORDER.map(function(s){return '<i style="background:'+COL[s]+'"></i>';}).join(''):'<i style="background:'+COL[c.k]+'"></i>';
+    var last=STORY.length-1;
+    var nxt=i===last?'<button type="button" class="btn small" data-go="0">See how I got here \u2192</button>':
+            i===last-1?'<button type="button" class="btn small pri" data-go="'+last+'">Back to now \u2192</button>':
+            '<button type="button" class="btn small pri" data-go="'+(i+1)+'">Next: '+NAME[STORY[i+1].k]+' \u2192</button>';
+    var prv=i===last?'':i===0?'<button type="button" class="btn small" data-go="'+last+'">\u2190 Now</button>':'<button type="button" class="btn small" data-go="'+(i-1)+'">\u2190 Back</button>';
+    exp.classList.remove('in'); void exp.offsetWidth; exp.classList.add('in');
+    exp.innerHTML='<p class="which">'+dot+' '+(c.k==='all'?'Where I am now \u00b7 all four':'How I got here \u00b7 '+(i+1)+' of '+last+' \u00b7 '+NAME[c.k])+'</p><h3>'+c.t+'</h3>'+(function(){ var ps=c.s.split('\n\n'), show=c.show||[0]; var vis=ps.filter(function(_,j){return show.indexOf(j)>-1;}), rest=ps.filter(function(_,j){return show.indexOf(j)<0;}); var lis=function(list){return '<ul>'+list.map(function(e){return '<li><a href="'+e[1]+'">'+e[0]+'</a></li>';}).join('')+'</ul>';}; var up=c.ev, down=[]; return vis.map(function(x){return '<p>'+x+'</p>';}).join('')+(up.length?'<div class="ch-cta'+(c.k==='all'?' main':'')+'">'+up.map(function(e){return '<a class="btn small" href="'+e[1]+'">'+e[0]+'</a>';}).join('')+'</div>':'')+(rest.length?'<details class="more ch-more"><summary>Read more</summary>'+rest.map(function(x){return '<p>'+x+'</p>';}).join('')+'</details>':''); })()+'<div class="nav">'+prv+nxt+'</div>';
+    [].forEach.call(exp.querySelectorAll('[data-go]'),function(b){ b.addEventListener('click',function(){ chapter(+b.dataset.go); var t=storyEl.querySelector('button[data-i="'+b.dataset.go+'"]'); if(t) t.focus({preventScroll:true}); }); });
+    [].forEach.call(storyEl.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'); });
+  }
+  var ORDER_SHOWN=[STORY.length-1].concat(STORY.map(function(_,i){return i;}).slice(0,STORY.length-1));
+  ORDER_SHOWN.forEach(function(i){ var c=STORY[i];
+    var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.i=i;
+    if(i===0){ var sep=document.createElement('li'); sep.className='story-sep'; sep.textContent='How I got here'; storyEl.appendChild(sep); }
+    var dot=c.k==='all'?'var(--ink)':COL[c.k];
+    b.innerHTML='<i style="background:'+dot+'"></i><b>'+(c.k==='all'?'All four':NAME[c.k])+'<span class="yr">'+c.yr+'</span></b><span class="txt">'+c.short+'</span>';
+    b.addEventListener('click',function(){ chapter(i); }); li.appendChild(b); storyEl.appendChild(li);
+  });
+  chapter(STORY.length-1);
+})();
+</script>
+
+<script>
+(function(){
+  function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function named(head,text,sub){ return '<div class="named"><h4>'+head+'</h4><p>'+text+'</p>'+(sub?'<p>'+sub+'</p>':'')+'</div>'; }
+  function ask(parent,q,opts,done,prog){
+    var box=el('div'); box.appendChild(el('p','q',(prog?'<span class="prog">'+prog+'</span>':'')+q)); var list=el('div','opts'); var fb=el('div','fb'); fb.hidden=true;
+    opts.forEach(function(o){
+      var b=el('button','b',o.t); b.type='button';
+      b.addEventListener('click',function(){
+        fb.hidden=false; fb.innerHTML=o.fb;
+        if(o.ok){ b.classList.add('right'); fb.className='fb good'; [].forEach.call(list.children,function(x){x.disabled=true;}); if(done) done(); }
+        else { b.classList.add('wrong'); fb.className='fb try'; }
+      });
+      list.appendChild(b);
+    });
+    box.appendChild(list); box.appendChild(fb); parent.appendChild(box); return box;
+  }
+  var IDEAS={
+    maze:['What the Maze shows','You weren’t given the route. Instead, you worked it out through trial, error and feedback.<br><br>Some AI systems learn in a similar way, using feedback to improve their decisions over time.',''],
+    bot:['The information you give shapes what comes back.','Every team had the same tiles. Only the information changed, and that’s the position AI is in when it gets your prompt. “Build a bot” with no context gets a guess. A quick look gets the gist. Words alone depend on how clearly they’re written. Clear instructions and a relevant example give you a better starting point.','In the room this came before any prompting was taught, so when people wrote their first prompt they already knew how a vague brief feels.'],
+    sk:['The idea behind it','Keep the facts and the rules in plain code, let the AI do the judging and explaining, and leave the decision with the person in the room.',''],
+    pc:['What this practises','AI can sound sure when it’s wrong. Check names, prices, dates and figures before anything is shared, and keep a person responsible for the final decision. Clearer context improves the next draft, but it never replaces checking.','In the masterclass, teams pieced PRO together from sentence cards before I named it, then compared a vague prompt with one of their own live in ChatGPT.'],
+    agent:['What an agent is','An AI agent works towards a goal and can use tools to carry out tasks. For this exercise, we’ll design one with five parts: a goal, a trigger, tools, memory and rules.','Workshop Sidekick has the same five parts: a run of show that fits the time, a facilitator’s message or the session clock, the activity library through tools, the last 10 turns, and a plan checker with the facilitator making the final call.'],
+    fix:['What this practises','Look before you change anything. Check each step’s output, find where it first goes wrong, change one thing at a time, and don’t pay for the same data twice.','When I coach someone through a broken workflow I give hints in that order, so they find the fix themselves and can do it again without me.']
+  };
+  function idea(k){ var i=IDEAS[k]; return named(i[0],i[1],i[2]); }
+
+  /* ---------------- The Maze ---------------- */
+  function maze(body){
+    var PATH=[[4,1],[3,1],[3,2],[2,2],[2,3],[1,3],[0,3]];
+    var p=0, tries=1, cur=null, done=false;
+    body.innerHTML='<p class="intro">Find the hidden path from the bottom row to the top. You’ll only hear “correct” or “incorrect”. No diagonals, and a wrong step sends you back to the start.</p>';
+    var wrap=el('div','mazewrap'), grid=el('div','grid5'), side=el('div');
+    var flash=el('p','flash','Start anywhere on the bottom row.'), stat=el('p','status'), hint=el('p','status'), out=el('div');
+    var rb=el('button','b','Start again'); rb.type='button';
+    var intro=body.querySelector('.intro'); if(intro) side.appendChild(intro);
+    side.appendChild(flash); side.appendChild(stat); side.appendChild(hint); var br=el('div','btnrow'); br.appendChild(rb); side.appendChild(br);
+    var cells=[];
+    for(var r=0;r<5;r++) for(var c=0;c<5;c++){ (function(r,c){
+      var m=el('button','mat c'+((r*2+c*3)%4)); m.type='button'; m.setAttribute('aria-label','Mat, row '+(5-r)+' from the bottom, column '+(c+1));
+      m.addEventListener('click',function(){ step(r,c,m); }); grid.appendChild(m); cells.push(m);
+    })(r,c); }
+    wrap.appendChild(grid); wrap.appendChild(side); body.appendChild(wrap); body.appendChild(out);
+    function cell(r,c){ return cells[r*5+c]; }
+    function upd(){ stat.textContent='Attempt '+tries+' · '+p+' of '+PATH.length+' steps found'; cells.forEach(function(x){x.classList.remove('here');}); if(cur) cell(cur[0],cur[1]).classList.add('here'); if(tries>3 && !done) hint.textContent='Hint: the path only ever goes up or to the right.'; }
+    function step(r,c,m){
+      if(done) return;
+      if(p===0 && r!==4){ flash.className='flash bad'; flash.textContent='Start on the bottom row.'; return; }
+      if(p>0){ var a=PATH[p-1]; if(Math.abs(a[0]-r)+Math.abs(a[1]-c)!==1){ flash.className='flash bad'; flash.textContent='No diagonals or jumps.'; return; } }
+      var t=PATH[p];
+      if(t[0]===r && t[1]===c){ m.classList.add('ok'); cur=[r,c]; p++; flash.className='flash good'; flash.textContent='Correct';
+        if(p===PATH.length){ done=true; flash.textContent='You’re across!'; hint.textContent=''; out.innerHTML=idea('maze'); } }
+      else { m.classList.add('no'); flash.className='flash bad'; flash.textContent='Incorrect. Back to the start.'; p=0; cur=null; tries++; }
+      upd();
+    }
+    rb.addEventListener('click',function(){ maze(body); }); upd();
+  }
+
+  /* ---------------- Build the Bot ---------------- */
+  var WRITTEN='Start with a cube made from 6 blank square faces, like a cardboard box. On each of the 4 vertical sides (not top or bottom), place two flat square shapes. Arrange the two squares on each face so they are angled inward diagonally, with their points facing toward the centre of the cube’s face (like two triangles touching tips). Repeat this exact square arrangement on the remaining three vertical sides of the cube. Do not place any shapes on the top or bottom of the cube.';
+  function bot(body){
+    body.innerHTML='<p class="intro">Four teams, the same box of magnetic tiles, one bot to build. What changes is the information each team gets. Pick your team. (In the room, the image team had 30 seconds. Here you get 5.)</p>';
+    var row=el('div','btnrow');
+    [['verbal','Verbal only'],['image','Image only (5 seconds)'],['written','Written prompt only'],['both','Written prompt + image']].forEach(function(t){
+      var b=el('button','b',t[1]); b.type='button'; b.addEventListener('click',function(){ botGo(body,t[0],t[1]); }); row.appendChild(b); });
+    body.appendChild(row);
+  }
+  function botGo(body,team,label){
+    body.innerHTML='<p class="intro">You’re the <b>'+label+'</b> team. This is everything you get.</p>';
+    var given=el('div'); body.appendChild(given);
+    if(team==='verbal') given.innerHTML='<div class="prompt"><small>What I said</small>“Build a bot.”</div>';
+    if(team==='written'||team==='both') given.innerHTML='<div class="prompt"><small>Text prompt: build a geometric shape (the original wording from the masterclass)</small>'+WRITTEN+'</div>';
+    var iv=null;
+    if(team==='image'||team==='both'){
+      var holder=el('div'); holder.style.marginTop='12px';
+      holder.innerHTML='<img class="botimg" src="img/bot.png" width="480" height="640" alt="The bot to build, made from magnetic tiles">';
+      given.appendChild(holder);
+      if(team==='image'){ var tm=el('p','timer','5'); given.appendChild(tm); var n=5; iv=setInterval(function(){ if(!document.body.contains(tm)){ clearInterval(iv); return; } n--; tm.textContent=n>0?String(n):'Time’s up. The picture is gone.'; if(n<=0){ clearInterval(iv); holder.innerHTML=''; } },1000); }
+    }
+    var go=el('button','b pri','I’m ready to build'); go.type='button'; var r=el('div','btnrow'); r.appendChild(go); body.appendChild(r);
+    go.addEventListener('click',function(){ if(iv) clearInterval(iv); r.remove(); if(team==='image') given.innerHTML='<p class="status">(The picture has gone.)</p>'; botQuiz(body); });
+  }
+  function botQuiz(body){
+    var Q=[['What shape do you start with?',['A flat square','A cube','A pyramid','A tall tower'],1],
+           ['Which faces get extra squares?',['All six faces','Only the four sides','Only the top','None of them'],1],
+           ['How are the two squares on each side arranged?',['Side by side, flat','Angled in, tips touching','Stacked on top of each other','One square per side'],1]];
+    var score=0, answered=0, box=el('div'); body.appendChild(box);
+    Q.forEach(function(q,qi){
+      box.appendChild(el('p','q','<span class="prog">'+(qi+1)+' of 3</span>'+q[0])); var row=el('div','btnrow');
+      q[1].forEach(function(t,i){ var b=el('button','b',t); b.type='button'; b.addEventListener('click',function(){
+        [].forEach.call(row.children,function(x){x.disabled=true; x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true');
+        if(i===q[2]) score++; answered++; if(answered===Q.length) reveal(); }); row.appendChild(b); });
+      box.appendChild(row);
+    });
+    function reveal(){
+      var res=el('div'); res.innerHTML='<div class="fb '+(score===3?'good':'try')+'">You matched <b>'+score+' of 3</b> details of the real bot.</div>'+
+        '<div class="two" style="margin-top:12px"><div><img class="botimg" src="img/bot.png" width="480" height="640" alt="The bot the teams were building"></div><div class="prompt"><small>The full written brief (original wording)</small>'+WRITTEN+'</div></div>'+idea('bot');
+      var again=el('button','b','Try another team'); again.type='button'; again.addEventListener('click',function(){ bot(body); }); var rr=el('div','btnrow'); rr.appendChild(again); res.appendChild(rr);
+      body.appendChild(res);
+    }
+  }
+
+  /* ---------------- Workshop Sidekick demo ---------------- */
+  var LIB=[
+    {name:'Prompt Swap',summary:'Everyone writes a prompt on their own laptop, swaps with a neighbour, and runs each other’s prompt to see what changes.',min:8,max:12,dev:'one_each',gmin:4,gmax:40,topics:['prompting','practice','pairs'],steps:['2 min: each learner writes their best prompt for the shared task.','1 min: partners swap prompts.','3 min: each person runs the prompt they received and reads the answer aloud to its author.','3 min: authors say what the AI got right or missed, and what they would add.'],debrief:'Which words in the prompt changed the answer most? What did the AI have to guess?'},
+    {name:'One-Sentence Prompt Fix',summary:'On paper, pairs improve a deliberately vague prompt by adding role, task, context and format. No devices needed.',min:3,max:6,dev:'none',gmin:2,gmax:60,topics:['prompting','paper','quick'],steps:['30 sec: read the vague prompt aloud and ask what the AI would have to guess.','90 sec: pairs rewrite it on paper as one sentence.','30 sec: two pairs read theirs aloud.','30 sec: name the four ingredients: role, task, context, format.'],debrief:'Which ingredient did you forget first? Which one made the biggest difference?'},
+    {name:'Human Chatbot',summary:'One learner plays the AI and may only use what is written on a prompt card. Everyone sees why vague prompts fail.',min:5,max:10,dev:'none',gmin:6,gmax:30,topics:['prompting','role-play','no-laptops','fun'],steps:['1 min: explain the rule: the “AI” may only act on what’s on the card.','3 min: three learners hand over cards; the “AI” responds literally.','2 min: the room rewrites one card and the “AI” tries again.','2 min: discuss what the AI needed that the card didn’t say.'],debrief:'What did the “AI” have to guess?'},
+    {name:'Muddiest Point',summary:'Learners write the one thing still unclear on a sticky note. You sort and answer the top theme.',min:2,max:4,dev:'none',gmin:1,gmax:100,topics:['confusion','reflection','quick','any'],steps:['1 min: everyone writes the muddiest point so far.','1 min: collect the notes and group them into themes.','1–2 min: answer the biggest theme out loud and park the rest.'],debrief:'Read two notes aloud and say what you’ll do next time.'},
+    {name:'Fist to Five',summary:'A silent confidence check: everyone holds up 0 to 5 fingers. You see the room in two seconds.',min:1,max:2,dev:'none',gmin:1,gmax:200,topics:['check-in','confusion','quick','any'],steps:['10 sec: fist is “lost”, five fingers is “could teach it”.','10 sec: everyone shows at once.','30 sec: ask one low and one high scorer what they’re thinking.'],debrief:'Pair the low and high scorers if there’s time.'},
+    {name:'Prompt Recipe Relay',summary:'Small groups build one prompt together, each person adding one ingredient, then test it on a laptop.',min:10,max:15,dev:'one_per_group',gmin:8,gmax:40,topics:['prompting','teamwork','practice'],steps:['2 min: explain the relay and hand out ingredient cards.','6 min: pass the laptop; each person adds an ingredient and the group reads the new answer.','3 min: compare the first answer to the last.','2 min: groups share one before-and-after.'],debrief:'Which ingredient changed the answer most?'},
+    {name:'Stand Up, Sit Down',summary:'A true-or-false energiser: stand if you agree, sit if you don’t. Wakes the room up without any tech.',min:2,max:3,dev:'none',gmin:1,gmax:100,topics:['energy','reset','quick','any'],steps:['30 sec: stand if you agree, sit if not.','90 sec: read four statements, with a one-line reveal after each.','30 sec: ask what surprised them.'],debrief:'Which statement split the room the most?'},
+    {name:'One-Line Takeaway',summary:'A closing round: each learner writes one sentence starting “Next time I prompt, I will…”.',min:2,max:5,dev:'none',gmin:1,gmax:60,topics:['closing','reflection','quick'],steps:['1 min: everyone writes their sentence.','1 min: pair share.','1–3 min: collect a few aloud.'],debrief:'Read the one you’d most like to steal.'}
+  ];
+  var NEED={none:0,one_per_group:1,one_each:2}, NEEDT={none:'no devices',one_per_group:'one laptop per small group',one_each:'a laptop each'};
+  function sidekick(body){
+    body.innerHTML='<p class="intro">Your session isn’t going to plan. Tell Workshop Sidekick what you’re dealing with and see which activity it suggests.</p>'+
+      '<p class="status" style="margin-bottom:12px">This browser demo uses the agent’s real activity library and rule-based tools. It doesn’t run Claude.</p>'+
+      '<details class="peek" style="margin-bottom:14px"><summary>How this demo works</summary><div class="in"><ul class="ruled"><li>The real agent has an 8-activity library, each activity with its timings, group sizes, devices, steps and fallbacks.</li><li><b>Find Activity</b> filters the library by your constraints and ranks what is left. <b>Check Plan</b> tests a draft plan against fixed rules: time, devices and group size.</li><li>Both are plain code, so the same input always gives the same answer. That part runs here.</li><li>In the real n8n agent, Claude reads what the facilitator says, decides which tools to call, combines activities when one isn’t enough, repairs any plan that fails the check, and explains its choice.</li><li>The facilitator always makes the final decision.</li></ul></div></details>'+
+      '<div class="form"><label>Minutes left<select data-f="m"><option>2</option><option>3</option><option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option></select></label>'+
+      '<label>Group size<select data-f="g"><option>6</option><option>12</option><option selected>20</option><option>30</option><option>50</option></select></label>'+
+      '<label>Laptops<select data-f="d"><option value="all" selected>Everyone has one</option><option value="about_half">About half</option><option value="none">None</option></select></label>'+
+      '<label>What they need<select data-f="t"><option value="prompting" selected>Help with prompting</option><option value="confusion">They seem confused</option><option value="energy">Energy is low</option><option value="check-in">Quick check-in</option><option value="closing">A way to close</option></select></label></div><div data-out></div>';
+    [].forEach.call(body.querySelectorAll('select'),function(s){ s.addEventListener('change',function(){ run(body); }); }); run(body);
+  }
+  function run(body){
+    function v(f){ return body.querySelector('[data-f="'+f+'"]').value; }
+    var m=+v('m'), g=+v('g'), d=v('d'), t=v('t');
+    var have={none:0,about_half:1,all:2}[d], matches=[], out=[];
+    LIB.forEach(function(a){ var why=[];
+      if(a.min>m) why.push('needs at least '+a.min+' min');
+      if(NEED[a.dev]>have) why.push('needs '+NEEDT[a.dev]);
+      if(g<a.gmin||g>a.gmax) why.push('works for '+a.gmin+'–'+a.gmax+' people');
+      if(why.length){ out.push('<li><b>'+a.name+'</b>: '+why.join('; ')+'</li>'); return; }
+      var hits=a.topics.filter(function(x){return x.indexOf(t)>-1||t.indexOf(x)>-1;}).length;
+      var mid=(a.min+a.max)/2, fit=Math.max(0,1-Math.abs(mid/m-1));
+      matches.push({a:a,score:hits*3+fit}); });
+    matches.sort(function(x,y){return y.score-x.score;});
+    var o=body.querySelector('[data-out]');
+    if(!matches.length){ o.innerHTML='<div class="fb try" style="margin-top:16px">Nothing in the library fits. The agent is told to say so and ask the facilitator to relax one constraint, never to invent an activity.</div>'; return; }
+    var top=matches[0].a, plan=Math.min(top.max,m), unused=m-plan, pass=unused<=2;
+    o.innerHTML='<div class="pick"><div class="prompt"><small>Find Activity: top match</small><b style="font-size:18px">'+top.name+'</b> · '+top.min+'–'+top.max+' min · '+NEEDT[top.dev]+'<br><span class="status">'+top.summary+'</span>'+
+      '<ol>'+top.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="status"><b>Debrief:</b> '+top.debrief+'</p></div>'+
+      '<div><span class="verdict '+(pass?'pass':'fail')+'">Check Plan: '+(pass?'passes':'fails')+'</span> <span class="status">'+top.name+' for '+plan+' of your '+m+' minutes'+(pass?'.':', leaving '+unused+' minutes unused. The real agent has to go back and combine two activities here (in a recorded run it paired Human Chatbot with Prompt Recipe Relay to fill 20 minutes).')+'</span></div>'+
+      (matches.length>1?'<p class="status">Also fits: '+matches.slice(1,3).map(function(x){return x.a.name;}).join(', ')+'</p>':'')+
+      (out.length?'<details class="peek"><summary>Ruled out ('+out.length+') and why</summary><div class="in"><ul class="ruled">'+out.join('')+'</ul></div></details>':'')+'</div>'+
+      named(IDEAS.sk[0],IDEAS.sk[1]+' Try changing the minutes to 20 to see why the checker matters.','');
+  }
+
+  /* ---------------- Prompt comparison (featured, 60 seconds) ---------------- */
+  function compare(body){
+    body.innerHTML='<p class="intro">An AI has drafted an away-day plan for a team of 12 that has just merged, on a £600 budget. You’re about to share it with the team. <span class="status">(An example answer written for this exercise, not live AI output.)</span></p>'+
+      '<div class="prompt"><small>The AI’s draft</small>09:30 Coffee and mixed-pair introductions, because the two teams need to talk before they plan anything together.<br>10:15 “How we work” swap: each team explains one habit the other should know.<br>12:30 Lunch, about £15 a head.<br>Venue: book the Riverside Hub, which hires out for £150 a day.<br>Honest note: keep the afternoon light. Merged teams tire quickly of planning sessions.</div>';
+    ask(body,'It sounds confident. Which line would you check before sharing it?',[
+      {t:'The timings',fb:'Worth a glance, but you can see and adjust those yourself. Which line states a fact about the world?'},
+      {t:'The venue and its price',ok:true,fb:'Yes. AI can state a made-up name or price with exactly the same confidence as a real one. Names, prices, dates and figures are the first things to verify.'},
+      {t:'The honest note',fb:'That’s an opinion you can weigh up. Look for a specific claim you could check.'}
+    ],q2,'1 of 3');
+    function q2(){
+      ask(body,'Who decides whether it goes out?',[
+        {t:'Nobody needs to. It came from an approved AI tool.',fb:'Approved tools still make mistakes. Someone has to own what gets sent.'},
+        {t:'Ask the AI whether it’s sure.',fb:'It may well say yes, with the same confidence. The check has to happen outside the tool.'},
+        {t:'A person checks the facts and the budget, then decides.',ok:true,fb:'Yes. The AI drafts and a person stays responsible for what goes out. That’s human oversight in practice.'}
+      ],q3,'2 of 3');
+    }
+    function q3(){
+      ask(body,'Parts of the plan are still generic. What would most improve the next draft?',[
+        {t:'Ask it to try again',fb:'It will guess again. What could you give it that it can’t know?'},
+        {t:'Give it what only you know: who the two teams are, what went wrong before, and the format you want',ok:true,fb:'Yes. Specific context and a clear output leave less to guess. The next draft still needs checking.'},
+        {t:'Make the prompt longer',fb:'Length isn’t the point. Specific details are.'}
+      ],function(){ body.appendChild(el('div','',idea('pc'))); var more=el('button','b','Bonus: tighten a prompt with PRO (1 minute)'); more.type='button'; var r=el('div','btnrow'); r.appendChild(more); body.appendChild(r); more.addEventListener('click',function(){ r.remove(); step3(); }); },'3 of 3');
+    }
+    function step3(){
+      body.appendChild(el('p','q','Bonus: each prompt has all three parts of PRO, but one of them is vague. Which part could be more specific?'));
+      var P=[['You are a helpful assistant. Act like a friend giving honest feedback. Give me five questions a nervous new starter might ask in their first week, as a bulleted list.','P','Persona. “A helpful assistant” could be anyone. “You are an HR partner who welcomes new starters” gives it a clearer perspective to answer from.'],
+             ['You are a patient maths tutor. Act like someone who wants to help. Explain fractions in three short steps with one everyday example.','R','Role. “Someone who wants to help” doesn’t give it a point of view. “Act like you’re explaining to a nine-year-old who finds maths difficult” would change the whole answer.'],
+             ['You are a CV coach. Act like a hiring manager reading my CV for the first time. Give me some feedback.','O','Output. “Some feedback” could mean anything. “Three changes, most important first” tells it what to produce.']];
+      P.forEach(function(p){
+        var box=el('div'); box.style.marginTop='10px'; box.innerHTML='<div class="prompt">'+p[0]+'</div>'; var row=el('div','btnrow'); var fb=el('div','fb'); fb.hidden=true;
+        [['P','Persona'],['R','Role'],['O','Output']].forEach(function(x){ var b=el('button','b',x[0]+' · '+x[1]); b.type='button'; b.addEventListener('click',function(){
+          fb.hidden=false;
+          if(x[0]===p[1]){ b.classList.add('right'); fb.className='fb good'; fb.innerHTML=p[2]; [].forEach.call(row.children,function(y){y.disabled=true;}); }
+          else { fb.className='fb try'; fb.innerHTML='That part is reasonably specific. Look for the one that could mean almost anything.'; }
+        }); row.appendChild(b); });
+        box.appendChild(row); box.appendChild(fb); body.appendChild(box);
+      });
+    }
+  }
+
+  /* ---------------- Build your first AI agent ---------------- */
+  function agent(body){
+    var STEPS=[
+      ['Goal','A course has 40 new students, and the tutor answers the same questions every week. What should your agent’s job be?',[
+        {t:'Answer any question anyone asks',fb:'Too wide. It may try to answer things it knows nothing about. Narrow it down.'},
+        {t:'Answer questions about this course, and pass anything else to the tutor',ok:true,fb:'A narrow goal is easier to build, test and trust.'},
+        {t:'Replace the tutor',fb:'That’s a much bigger project. Start with the repetitive part.'}]],
+      ['Trigger','What starts it?',[
+        {t:'The tutor copies questions into it by hand',fb:'It works, but the tutor is still doing the sorting. What could start it automatically?'},
+        {t:'A student sends a message in the course chat',ok:true,fb:'It starts on its own, when the question arrives.'},
+        {t:'It runs once a month',fb:'Students would wait weeks for an answer.'}]],
+      ['Tools','Where do its answers come from?',[
+        {t:'Whatever the model already knows',fb:'It may not know your dates, rules or deadlines, and it might fill the gaps with a confident guess.'},
+        {t:'A tool that searches the course handbook',ok:true,fb:'Now it can look up your real information, and you can check where an answer came from. You’d still test it before students use it.'},
+        {t:'Paste the whole handbook into every message',fb:'That can work for a tiny handbook, but it’s slow and costly. A search tool scales better.'}]],
+      ['Memory','What should it remember?',[
+        {t:'Nothing',fb:'Every message starts from zero, so students have to repeat themselves.'},
+        {t:'The last few messages of this conversation',ok:true,fb:'Enough to follow the thread, and no more than it needs.'},
+        {t:'Everything every student has ever said',fb:'More than it needs, and a privacy problem.'}]],
+      ['Rules','What happens when it isn’t sure?',[
+        {t:'It gives its best answer anyway',fb:'A confident wrong answer can do more harm than no answer.'},
+        {t:'If the handbook doesn’t cover it, it says so and hands over to the tutor',ok:true,fb:'It knows its limits, and a person stays in the loop.'},
+        {t:'It forwards every question to the tutor',fb:'Then it isn’t helping. Keep the hand-over for the questions it can’t answer.'}]]
+    ];
+    var i=0, picks=[];
+    body.innerHTML='<p class="intro">Five decisions, one at a time. Wrong turns get a hint, not the answer.</p>';
+    var parts=el('div','parts'); STEPS.forEach(function(s){ parts.appendChild(el('span','',s[0])); }); body.appendChild(parts);
+    var area=el('div'); body.appendChild(area);
+    function next(){
+      [].forEach.call(parts.children,function(x,j){ x.className=j<i?'done':j===i?'now':''; });
+      if(i===STEPS.length){ var it=IDEAS.agent; area.appendChild(el('div','',named(it[0],it[1]+' Yours: '+picks.map(function(p,j){return '<b>'+STEPS[j][0]+'</b>: '+p.charAt(0).toLowerCase()+p.slice(1);}).join('; ')+'.',it[2]))); return; }
+      var s=STEPS[i]; var holder=el('div'); area.appendChild(holder);
+      ask(holder,s[1],s[2],function(){ picks.push(s[2].filter(function(o){return o.ok;})[0].t); i++; setTimeout(next,300); },(i+1)+' of 5 · '+s[0]);
+    }
+    next();
+  }
+
+  /* ---------------- Workflow troubleshooting ---------------- */
+  function fix(body){
+    body.innerHTML='<p class="intro">Based on a real bug from my first n8n build, a property deal-sourcing tool. Hints come in the order I’d give them to a learner: where to look, what shape the data is in, then what to change.</p>'+
+      '<div class="prompt"><small>The problem</small>Your workflow scrapes an auction page and should add each listing to Airtable as its own row. It ran with no errors. Airtable has <b>one</b> new row, with every listing squashed into a single field.</div>';
+    ask(body,'What do you do first?',[
+      {t:'Run it again and see if it happens again',fb:'Same input, same result, and every run calls the scraper again, which costs money. Look before you run anything.'},
+      {t:'Open the scrape step and look at exactly what it returned',ok:true,fb:'Start where the data comes in, and look before changing anything.'},
+      {t:'Rebuild the Airtable step',fb:'Airtable did what it was told: it got one item and wrote one row. The problem starts earlier.'}
+    ],s2,'1 of 4');
+    function s2(){
+      var d=el('div'); d.innerHTML='<p class="q" style="margin-top:18px">This is what the scrape step returned <span class="status">(example data)</span>:</p><div class="mono">{\n  "listings": "Lot 12: 3-bed terrace, guide £95,000 · Lot 13: 2-bed flat, guide £60,000 · Lot 14: …"\n}</div>';
+      body.appendChild(d);
+      ask(body,'How many items does n8n see coming out of this step?',[
+        {t:'20, one per listing',fb:'Look at the top-level items. How many separate items has n8n returned?'},
+        {t:'1',ok:true,fb:'One item with one long text field. n8n runs the next step once per item, so Airtable ran once.'},
+        {t:'0',fb:'Something came through, because Airtable got a row. Look at the top-level items again.'}
+      ],s3,'2 of 4');
+    }
+    function s3(){
+      ask(body,'So what fixes it?',[
+        {t:'Add a pause so the page loads fully',fb:'Everything loaded. It’s the shape of the data that’s wrong, not the timing.'},
+        {t:'Ask the scraper for a list of listings, each with its own fields, then split the list into separate items',ok:true,fb:'Now each listing is its own item:<div class="mono" style="margin-top:8px">[\n  { "lot": 12, "type": "3-bed terrace", "guide": 95000 },\n  { "lot": 13, "type": "2-bed flat", "guide": 60000 },\n  …\n]</div>'},
+        {t:'Give the scraper longer to respond',fb:'It isn’t timing out. Look at the shape of what came back.'}
+      ],s4,'3 of 4');
+    }
+    function s4(){
+      ask(body,'You’ll test the fix a few times, and every test scrapes the page again and costs credits. What do you do?',[
+        {t:'Run the whole workflow each time. It doesn’t cost much per run',fb:'That’s exactly what I did. Small amounts, many times over, came to about £100.'},
+        {t:'Save the scraper’s output once, then test the later steps against that saved data',ok:true,fb:'Pay for the data once, then test as often as you like.'}
+      ],function(){ body.appendChild(el('div','',idea('fix'))); },'4 of 4');
+    }
+  }
+
+
+  /* ---------------- Troubleshooting Lab: questions first, hints on request, support fading step by step ---------------- */
+  function coachFix(body){
+    var used=0, i=0;
+    body.innerHTML='<p class="intro">A real bug from my first n8n build, a property deal-sourcing tool. I’ll start with a question. If you get stuck, ask for a hint: each one gives you a little more. As you get going, I’ll step back.</p>'+
+      '<div class="prompt"><small>The problem</small>Your workflow scrapes an auction page and should add each listing to Airtable as its own row. It ran with no errors, but Airtable has <b>one</b> new row, with every listing squashed into a single field.</div>';
+    var STEPS=[
+      {q:'Before changing anything, where would you look first?',
+       opts:[{t:'Run it again to see if it happens again',fb:'That tells you it’s consistent, but not why, and every run calls the scraper and costs credits.'},
+             {t:'Open the scrape step and look at exactly what it returned',ok:true,fb:'Yes. Start where the data comes in, and look before you change anything.'},
+             {t:'Rebuild the Airtable step',fb:'Airtable did what it was told. If the problem starts earlier, rebuilding it won’t help.'}],
+       hints:['Where does the data first enter the workflow?','Every step in n8n shows its output. Which step’s output would tell you what Airtable was given?','Open the scrape step’s output. If the listings are already squashed together there, the problem starts before Airtable.']},
+      {pre:'<p class="status" style="margin-top:4px">What the scrape step returned (example data):</p><div class="mono">{\n  "listings": "Lot 12: 3-bed terrace, guide £95,000 · Lot 13: 2-bed flat, guide £60,000 · Lot 14: …"\n}</div>',
+       q:'How many items is n8n passing to the next step?',
+       opts:[{t:'20, one per listing',fb:'You can see 20 listings, but are they separate items, or all inside one?'},
+             {t:'1',ok:true,fb:'Yes. One item with one long text field, so the Airtable step ran once.'},
+             {t:'0',fb:'Something came through, because Airtable got a row. Count again.'}],
+       hints:['Look at the outer brackets. How many separate records are there?','n8n runs the next step once for every item it receives. How many times did Airtable run?']},
+      {q:'So what needs to change?',
+       opts:[{t:'Add a pause so the page loads fully',fb:'Everything loaded: all the listings are there. The problem is the shape of the data, not the timing.'},
+             {t:'Get each listing back as its own item, with its own fields',ok:true,fb:'Yes. Ask the scraper for a list, then split it so each listing becomes an item:<div class="mono" style="margin-top:8px">[\n  { "lot": 12, "type": "3-bed terrace", "guide": 95000 },\n  { "lot": 13, "type": "2-bed flat", "guide": 60000 }\n]</div>'},
+             {t:'Give the scraper longer to respond',fb:'It isn’t timing out. Look at the shape of what came back.'}],
+       hints:['You need one Airtable row per listing. What would n8n need to receive for that to happen?']},
+      {q:'You’ll test the fix a few times, and every test scrapes the page again. What do you do?',
+       opts:[{t:'Run the whole workflow each time. It doesn’t cost much per run',fb:'That’s what I did. Small amounts, many times over, came to about £100.'},
+             {t:'Save the scraper’s output once, then test the later steps against that saved data',ok:true,fb:'Yes. Pay for the data once, then test as often as you like.'}],
+       hints:[]}
+    ];
+    function next(){
+      if(i===STEPS.length){ var it=IDEAS.fix; body.appendChild(el('div','',named(it[0],it[1],'How I coached you: a question first, then hints only when you asked, each giving a little more. There were fewer to lean on as you went, because by then you knew where to look. You used '+used+(used===1?' hint.':' hints.')))); return; }
+      var S=STEPS[i], box=el('div','cstep'); body.appendChild(box);
+      if(S.pre) box.appendChild(el('div','',S.pre));
+      var dots=S.hints.length?new Array(S.hints.length+1).join('●'):'none';
+      box.appendChild(el('p','q','<span class="prog">'+(i+1)+' of '+STEPS.length+' · Hints available: '+dots+'</span>'+S.q));
+      var list=el('div','opts'), fb=el('div','fb'), hl=el('div','hints'), shown=0, hb=null; fb.hidden=true;
+      S.opts.forEach(function(o){ var b=el('button','b',o.t); b.type='button'; b.addEventListener('click',function(){
+        fb.hidden=false; fb.innerHTML=o.fb;
+        if(o.ok){ b.classList.add('right'); fb.className='fb good'; [].forEach.call(list.children,function(x){x.disabled=true;}); if(hb) hb.remove(); i++; setTimeout(next,250); }
+        else { b.classList.add('wrong'); fb.className='fb try'; }
+      }); list.appendChild(b); });
+      box.appendChild(list); box.appendChild(fb); box.appendChild(hl);
+      if(S.hints.length){ hb=el('button','linkbtn','I’m stuck: give me a hint'); hb.type='button';
+        hb.addEventListener('click',function(){ hl.appendChild(el('p','hint','<b>Hint '+(shown+1)+':</b> '+S.hints[shown])); shown++; used++; if(shown>=S.hints.length){ hb.remove(); hb=null; } else hb.textContent='Another hint ('+(S.hints.length-shown)+' left)'; });
+        box.appendChild(hb); }
+    }
+    next();
+  }
+
+  /* ---------------- featured + tiles ---------------- */
+  var feat=document.getElementById('featBody');
+  maze(feat);
+  coachFix(document.getElementById('fixBody'));
+
+  /* Check the output, Design an AI agent and Troubleshoot a workflow are parked: add them back here to show them as tiles. */
+  var LABS=[];
+  var tilesEl=document.getElementById('tiles');
+  var stage=el('div','stage'); stage.hidden=true; stage.setAttribute('tabindex','-1'); stage.id='stage';
+  stage.innerHTML='<div class="sbar"><h3></h3><button class="b" type="button" data-close>Close</button></div><div data-body></div>';
+  var sBody=stage.querySelector('[data-body]'), sTitle=stage.querySelector('h3'), openTile=null;
+  stage.querySelector('[data-close]').addEventListener('click',function(){ var t=openTile; closeStage(); if(t) t.querySelector('[data-try]').focus(); });
+  function closeStage(){ stage.hidden=true; sBody.innerHTML=''; if(openTile){ openTile.classList.remove('open'); openTile.querySelector('[data-try]').setAttribute('aria-expanded','false'); } openTile=null; }
+  function scrollTo(n){ n.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); }
+  function open(L,tile,skip){
+    closeStage(); openTile=tile; tile.classList.add('open'); tile.querySelector('[data-try]').setAttribute('aria-expanded','true');
+    tile.after(stage); sTitle.textContent=L.t; stage.hidden=false;
+    if(skip){ sBody.innerHTML=idea(L.id); var b=el('button','b','Try it anyway'); b.type='button'; b.addEventListener('click',function(){ open(L,tile,false); }); var r=el('div','btnrow'); r.appendChild(b); sBody.appendChild(r); }
+    else L.fn(sBody);
+    scrollTo(stage); stage.focus({preventScroll:true});
+  }
+  LABS.forEach(function(L){
+    var t=el('div','tile','<div class="t"><h3>'+L.t+'</h3><span class="min">'+L.min+'</span></div><p class="shows">'+L.d.charAt(0).toUpperCase()+L.d.slice(1)+'</p>');
+    var acts=el('div','acts'); var tr=el('button','b pri','Try it'); tr.type='button'; tr.setAttribute('data-try',''); tr.setAttribute('aria-expanded','false'); tr.setAttribute('aria-controls','stage');
+    var sk=el('button','linkbtn','Skip to the idea'); sk.type='button';
+    tr.addEventListener('click',function(){ if(openTile===t && !stage.hidden){ closeStage(); } else open(L,t,false); });
+    sk.addEventListener('click',function(){ open(L,t,true); });
+    acts.appendChild(tr); acts.appendChild(sk); t.appendChild(acts); t.dataset.id=L.id; tilesEl.appendChild(t);
+  });
+  [].forEach.call(document.querySelectorAll('[data-open-lab]'),function(b){ b.addEventListener('click',function(){
+    var id=b.getAttribute('data-open-lab'); var L=LABS.filter(function(x){return x.id===id;})[0]; var t=tilesEl.querySelector('[data-id="'+id+'"]'); if(L&&t) open(L,t,false); }); });
+})();
+</script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.picker .pk')); if(!tabs.length) return;
+  var panels=tabs.map(function(t){ return document.getElementById(t.dataset.p); });
+  function select(i,focus){
+    tabs.forEach(function(t,j){ t.setAttribute('aria-selected',j===i?'true':'false'); t.tabIndex=j===i?0:-1; panels[j].hidden=j!==i; });
+    if(focus) tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ select(i); });
+    t.addEventListener('keydown',function(e){ var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0; if(d){ e.preventDefault(); select((i+d+tabs.length)%tabs.length,true); } });
+  });
+  /* links elsewhere on the page (skills map, hero) open the right project */
+  function openFor(id){ var i=panels.findIndex(function(p){ return p.id===id || p.contains(document.getElementById(id)); }); if(i<0) return false; select(i); return true; }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var id=a.getAttribute('href').slice(1); if(!id) return;
+    if(openFor(id)){ e.preventDefault(); var el=document.getElementById(id); (el.closest('.proj')===el?document.getElementById('work'):el).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); } });
+  [].forEach.call(document.querySelectorAll('[data-open-built]'),function(b){ b.addEventListener('click',function(){ var d=document.getElementById('sk-built'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'}); d.querySelector('summary').focus(); }); });
+  select(0);
+  if(location.hash){ openFor(location.hash.slice(1)); }
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById('egToggle'), ol=document.getElementById('steps'); if(!b||!ol) return;
+  ol.classList.add('collapsed'); b.hidden=false;
+  b.addEventListener('click',function(){ var open=ol.classList.toggle('collapsed')===false; b.setAttribute('aria-expanded',open?'true':'false'); b.textContent=open?'Hide the masterclass examples':'See each step in the masterclass'; });
+})();
+</script>
+</body>
+</html>
